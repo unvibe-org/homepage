@@ -18,6 +18,7 @@ interface Props {
     showCta?: boolean;
     ctaUrl?: string;
     ctaLabel?: string;
+    ctaEvent?: string;
     footerLine?: string;
     includeManifest?: boolean;
 }
@@ -36,6 +37,7 @@ const {
     showCta = true,
     ctaUrl,
     ctaLabel,
+    ctaEvent,
     footerLine,
     includeManifest = false,
 } = Astro.props;
@@ -139,7 +141,12 @@ const fullOgImage = ogImage
         <slot name="head" />
     </head>
     <body>
-        <Header showCta={showCta} ctaUrl={ctaUrl} ctaLabel={ctaLabel} />
+        <Header
+            showCta={showCta}
+            ctaUrl={ctaUrl}
+            ctaLabel={ctaLabel}
+            ctaEvent={ctaEvent}
+        />
         <slot />
         <Footer eventLine={footerLine} />
 

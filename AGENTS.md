@@ -22,6 +22,18 @@ conversation — the guide is revised as writing gets rejected in review, so a
 remembered version is a stale version. This applies to rewrites and small tweaks, not
 just new sections. Code changes that touch no user-visible prose are unaffected.
 
+## Blog
+Posts are drafted in the workshops repo, in `2-marketing/blog/YYYY-MM-DD-<slug>.md`.
+The published copy is `src/content/blog/<slug>.md`, and it changes by pull request
+like every other page. `docs/blog-design.md` has the design.
+
+- Frontmatter: `title`, `description`, `date`. The H1 of the draft becomes `title`.
+- Each numbered step gets its name in bold on its own line, then a blank line, then
+  the text, so the step name renders on its own line.
+- Leave out HTML comments (`<!-- TODO -->`): they ship in the page source.
+- A client quote goes in only with consent recorded in
+  `workshops/crm/testimonials-tracker.md`.
+
 ## Development Process
 - Dev server: `npm run dev` → http://localhost:4321 (Astro, hot-reloads). Leave it running.
 - After any code change, validate it YOURSELF before reporting done — don't ask the user to eyeball it:

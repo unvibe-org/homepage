@@ -1,0 +1,135 @@
+---
+import { readinessCheckUrl, contactEmail } from "../data/blog";
+
+interface Props {
+    slug: string;
+}
+const { slug } = Astro.props;
+---
+
+<aside class="post-cta" data-slug={slug}>
+    <div class="post-cta-prompt">
+        <span class="path">~/unvibe</span>
+        <span class="cmd">$ ./check-readiness</span>
+    </div>
+    <h2 class="post-cta-title">Is your company running on an AI-built tool?</h2>
+    <p class="post-cta-desc">
+        The production readiness check has ten questions and takes about ten
+        minutes. It shows which parts of your tool need work first, and we go
+        through the result with you in a call.
+    </p>
+    <div class="post-cta-actions">
+        <a
+            href={readinessCheckUrl}
+            target="_blank"
+            rel="noopener"
+            class="post-cta-check">Take the readiness check →</a
+        >
+        <a href={`mailto:${contactEmail}`} class="post-cta-mail"
+            >Or write to us</a
+        >
+    </div>
+</aside>
+
+<script is:inline>
+    (function () {
+        var cta = document.querySelector(".post-cta");
+        if (!cta) return;
+        var slug = cta.getAttribute("data-slug");
+        cta.querySelector(".post-cta-check")?.addEventListener("click", function () {
+            window.posthog?.capture("readiness_check_initiated", {
+                placement: "post_end",
+                post: slug,
+            });
+        });
+        cta.querySelector(".post-cta-mail")?.addEventListener("click", function () {
+            window.posthog?.capture("contact_initiated", {
+                placement: "post_end",
+                post: slug,
+            });
+        });
+    })();
+</script>
+
+<style>
+    .post-cta {
+        margin-top: 64px;
+        padding: 32px 36px 36px;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-strong);
+        border-left: 3px solid var(--amber);
+        border-radius: var(--radius);
+    }
+    .post-cta-prompt {
+        font-size: 12px;
+        letter-spacing: 0.3px;
+        margin-bottom: 18px;
+    }
+    .post-cta-prompt .path {
+        color: var(--green);
+    }
+    .post-cta-prompt .cmd {
+        color: var(--text-secondary);
+    }
+    .post-cta-title {
+        font-size: clamp(20px, 2.6vw, 26px);
+        font-weight: 700;
+        letter-spacing: -0.8px;
+        line-height: 1.2;
+        color: var(--text-primary);
+        margin-bottom: 14px;
+    }
+    .post-cta-desc {
+        font-size: 15px;
+        font-weight: 300;
+        line-height: 1.8;
+        color: var(--text-secondary);
+        max-width: 560px;
+        margin-bottom: 28px;
+    }
+    .post-cta-actions {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+    .post-cta-check {
+        display: inline-flex;
+        align-items: center;
+        padding: 12px 28px;
+        background: var(--amber);
+        color: #fff;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: background 0.2s var(--ease);
+    }
+    .post-cta-check:hover {
+        background: var(--amber-light);
+        color: #fff;
+    }
+    .post-cta-mail {
+        font-size: 13px;
+        color: var(--text-secondary);
+        border-bottom: 1px solid var(--border-strong);
+        padding-bottom: 2px;
+        transition:
+            color 0.2s var(--ease),
+            border-color 0.2s var(--ease);
+    }
+    .post-cta-mail:hover {
+        color: var(--amber);
+        border-color: var(--amber-dim);
+    }
+
+    @media (max-width: 480px) {
+        .post-cta {
+            padding: 24px 20px 28px;
+        }
+        .post-cta-check {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
