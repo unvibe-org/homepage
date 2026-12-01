@@ -1,0 +1,257 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostCta from "../../components/PostCta.astro";
+import {
+    getPosts,
+    formatDate,
+    readingMinutes,
+    readinessCheckUrl,
+    type Post,
+} from "../../data/blog";
+
+export async function getStaticPaths() {
+    const posts = await getPosts();
+    return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+    post: Post;
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date } = post.data;
+const canonical = `https://unvibe.org/blog/${post.id}/`;
+---
+
+<BaseLayout
+    title={`${title} · unvibe`}
+    description={description}
+    canonical={canonical}
+    ogTitle={title}
+    ogDescription={description}
+    ogImage="/public/og-image.png?v=2"
+    twitterTitle={title}
+    twitterDescription={description}
+    twitterImage="/public/og-image.png?v=2"
+    ctaUrl={readinessCheckUrl}
+    ctaLabel="Readiness check →"
+    ctaEvent="readiness_check_initiated"
+>
+    <main>
+        <div class="hero-prompt">
+            <span class="path">~/unvibe</span>
+            <span class="cmd">$ cat blog/{post.id}.md</span>
+        </div>
+
+        <article>
+            <header class="post-header">
+                <p class="post-meta">
+                    <time datetime={formatDate(date)}>{formatDate(date)}</time>
+                    <span class="post-sep">·</span>
+                    {readingMinutes(post.body)} min read
+                </p>
+                <h1 class="post-title">{title}</h1>
+            </header>
+
+            <div class="prose">
+                <Content />
+            </div>
+        </article>
+
+        <PostCta slug={post.id} />
+
+        <a href="/blog/" class="back-link">← All posts</a>
+    </main>
+</BaseLayout>
+
+<style>
+    main {
+        max-width: 860px;
+        padding: 112px 48px 80px;
+    }
+
+    .hero-prompt {
+        font-size: 12px;
+        color: var(--text-tertiary);
+        margin-bottom: 40px;
+        letter-spacing: 0.3px;
+    }
+    .hero-prompt .path {
+        color: var(--green);
+    }
+    .hero-prompt .cmd {
+        color: var(--text-secondary);
+    }
+
+    article {
+        max-width: 700px;
+    }
+
+    .post-header {
+        margin-bottom: 48px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid var(--border);
+    }
+    .post-meta {
+        font-size: 12px;
+        color: var(--text-muted);
+        letter-spacing: 0.3px;
+        margin-bottom: 16px;
+    }
+    .post-sep {
+        margin: 0 6px;
+        opacity: 0.6;
+    }
+    .post-title {
+        font-size: clamp(32px, 4.6vw, 52px);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -1.6px;
+        color: var(--text-primary);
+    }
+
+    /* Markdown body. Content is rendered HTML, so selectors go through
+       :global() inside the scoped .prose wrapper. */
+    .prose {
+        font-size: 15px;
+        font-weight: 300;
+        line-height: 1.9;
+        color: var(--text-primary);
+    }
+    .prose :global(p) {
+        margin-bottom: 22px;
+    }
+    .prose :global(em) {
+        font-style: italic;
+        color: var(--text-primary);
+    }
+    .prose :global(strong) {
+        font-weight: 600;
+    }
+    .prose :global(a) {
+        color: var(--amber);
+        border-bottom: 1px solid var(--amber-glow-strong);
+    }
+    .prose :global(a:hover) {
+        color: var(--amber-light);
+        border-color: var(--amber-light);
+    }
+    .prose :global(code) {
+        font-family: var(--font);
+        font-size: 0.92em;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        padding: 1px 5px;
+    }
+
+    .prose :global(h2) {
+        font-size: clamp(20px, 2.6vw, 26px);
+        font-weight: 700;
+        letter-spacing: -0.8px;
+        line-height: 1.2;
+        color: var(--amber);
+        margin: 64px 0 20px;
+    }
+    .prose :global(h3) {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin: 40px 0 14px;
+    }
+
+    .prose :global(blockquote) {
+        margin: 8px 0 30px;
+        padding: 4px 0 4px 24px;
+        border-left: 3px solid var(--amber);
+        font-size: 17px;
+        line-height: 1.75;
+        color: var(--text-primary);
+    }
+    .prose :global(blockquote p) {
+        margin-bottom: 0;
+    }
+
+    /* Bullet lists: an amber dash. */
+    .prose :global(ul) {
+        list-style: none;
+        margin: 0 0 26px;
+    }
+    .prose :global(ul > li) {
+        position: relative;
+        padding-left: 24px;
+        margin-bottom: 12px;
+    }
+    .prose :global(ul > li)::before {
+        content: "–";
+        position: absolute;
+        left: 0;
+        color: var(--amber);
+    }
+
+    /* Numbered steps: the number in a gutter, the step name in bold on its
+       own line, the explanation below. */
+    .prose :global(ol) {
+        list-style: none;
+        counter-reset: step;
+        margin: 0 0 32px;
+    }
+    .prose :global(ol > li) {
+        counter-increment: step;
+        position: relative;
+        padding: 22px 0 6px 56px;
+        border-top: 1px solid var(--border);
+    }
+    .prose :global(ol > li:last-child) {
+        border-bottom: 1px solid var(--border);
+    }
+    .prose :global(ol > li)::before {
+        content: counter(step, decimal-leading-zero);
+        position: absolute;
+        left: 0;
+        top: 24px;
+        font-size: 13px;
+        color: var(--amber);
+        letter-spacing: 0.5px;
+    }
+    .prose :global(ol > li > p:first-child) {
+        margin-bottom: 8px;
+    }
+    .prose :global(ol > li > p:first-child strong) {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+    }
+    .prose :global(ol > li > p:not(:first-child)) {
+        margin-bottom: 16px;
+    }
+    /* Each step opens with who can do it, in italics. */
+    .prose :global(ol > li > p:not(:first-child) em:first-child) {
+        color: var(--amber-light);
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 40px;
+        font-size: 13px;
+        color: var(--text-secondary);
+    }
+    .back-link:hover {
+        color: var(--amber);
+    }
+
+    @media (max-width: 900px) {
+        main {
+            padding: 88px 24px 60px;
+        }
+    }
+    @media (max-width: 480px) {
+        main {
+            padding: 76px 16px 48px;
+        }
+        .prose :global(ol > li) {
+            padding-left: 40px;
+        }
+    }
+</style>

@@ -5,12 +5,15 @@ interface Props {
     showCta?: boolean;
     ctaUrl?: string;
     ctaLabel?: string;
+    // PostHog event sent when the header button is clicked.
+    ctaEvent?: string;
 }
 // Corporate booking is the single conversion path (matches index.astro).
 const {
     showCta = true,
     ctaUrl = bookingUrl,
     ctaLabel = "Book a workshop →",
+    ctaEvent = "workshop_booking_initiated",
 } = Astro.props;
 const isHome = Astro.url.pathname === "/";
 const linkPrefix = isHome ? "" : "/";
@@ -25,6 +28,7 @@ const linkPrefix = isHome ? "" : "/";
         <li><a href={`${linkPrefix}#instructors`}>Instructors</a></li>
         <li><a href={`${linkPrefix}#faq`}>FAQ</a></li>
         <li><a href="/guide/">the guide</a></li>
+        <li><a href="/blog/">Blog</a></li>
         <li class="nav-social">
             <a href="https://github.com/unvibe-org" class="nav-social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -40,7 +44,7 @@ const linkPrefix = isHome ? "" : "/";
         {
             showCta && (
                 <li>
-                    <a href={ctaUrl} class="nav-cta">
+                    <a href={ctaUrl} class="nav-cta" data-event={ctaEvent}>
                         {ctaLabel}
                     </a>
                 </li>
@@ -51,7 +55,7 @@ const linkPrefix = isHome ? "" : "/";
 
 <script is:inline>
     document.querySelector(".nav-cta")?.addEventListener("click", function () {
-        window.posthog?.capture("workshop_booking_initiated", {
+        window.posthog?.capture(this.getAttribute("data-event"), {
             placement: "navigation",
         });
     });
