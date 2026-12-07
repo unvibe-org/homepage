@@ -24,6 +24,18 @@ describe("isProvider", () => {
         expect(isProvider("WERK1 Muenchen GmbH")).toBe(true);
     });
 
+    it("knows the networks of iCloud Private Relay", () => {
+        expect(isProvider("Akamai Technologies, Inc.", 36183)).toBe(true);
+        expect(isProvider("Akamai International B.V.", 20940)).toBe(true);
+        expect(isProvider("Fastly, Inc.", 54113)).toBe(true);
+    });
+
+    it("knows hosting companies and regional internet providers", () => {
+        for (const asn of [8560, 6724, 51167, 60781, 16265, 9009, 31898, 8422, 9145, 60294, 20880]) {
+            expect(isProvider("Some Name GmbH", asn), String(asn)).toBe(true);
+        }
+    });
+
     it("lets a company through", () => {
         expect(isProvider("QuantumDiamonds GmbH", 64500)).toBe(false);
     });
@@ -44,6 +56,43 @@ describe("isOrganization", () => {
 
     it("drops a name that is a person's", () => {
         expect(isOrganization("Max Mustermann IT-Service")).toBe(false);
+    });
+
+    it("keeps written-out and foreign legal forms", () => {
+        for (const name of [
+            "Bayerische Motoren Werke Aktiengesellschaft",
+            "IBM Corporation",
+            "Oracle Corporation",
+            "Example Incorporated",
+            "Mustermann OHG",
+            "ACME S.r.l.",
+            "Example SRL",
+            "Example Sp. z o.o.",
+            "Example s.r.o.",
+            "Example ApS",
+            "Example AS",
+            "Example Pty Ltd",
+            "Example gGmbH",
+        ]) {
+            expect(isOrganization(name), name).toBe(true);
+        }
+    });
+
+    it("keeps legal forms written in capitals", () => {
+        expect(isOrganization("EXAMPLE GMBH")).toBe(true);
+        expect(isOrganization("EXAMPLE LTD")).toBe(true);
+        expect(isOrganization("EXAMPLE INC.")).toBe(true);
+    });
+
+    it("keeps computing and research centers", () => {
+        expect(isOrganization("Leibniz-Rechenzentrum")).toBe(true);
+        expect(isOrganization("Forschungszentrum Juelich")).toBe(true);
+        expect(isOrganization("Max Planck Gesellschaft")).toBe(true);
+    });
+
+    it("does not read a short legal form in an ordinary lowercase word", () => {
+        expect(isOrganization("Data as a Service")).toBe(false);
+        expect(isOrganization("Daten ab Werk")).toBe(false);
     });
 
     it("does not read a legal form inside a word", () => {
