@@ -24,6 +24,7 @@ if (!isConfigured && import.meta.env.DEV) {
             // PostHog hashes visitors on its servers and nothing is written to
             // the browser. Everything that would write to the browser or
             // collect more than page views and our own events stays off.
+            // The company lookup below adds only an organization's name.
             posthog.init(apiKey, {
                 api_host: apiHost,
                 cookieless_mode: "always",
@@ -45,3 +46,14 @@ if (!isConfigured && import.meta.env.DEV) {
         </script>
     )
 }
+
+<script>
+    // Runs after the snippet above. It sends nothing in development builds.
+    import { runCompanyLookup } from "../lib/company-lookup";
+
+    runCompanyLookup({
+        enabled: import.meta.env.PROD,
+        posthog: (window as any).posthog,
+        gpc: (navigator as any).globalPrivacyControl,
+    });
+</script>
