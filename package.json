@@ -8,10 +8,14 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "vitest run"
   },
   "dependencies": {
     "astro": "^6.3.7",
     "posthog-js": "^1.435.3"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }
