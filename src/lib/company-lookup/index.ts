@@ -4,7 +4,7 @@
 // of the lookup. It is never sent to PostHog or written to the browser.
 
 import { pickCompany, type CompanyResult } from "./filter";
-import { fetchAsHolder, fetchOwnIp, fetchRipeOrgName, networkPrefix } from "./ripe";
+import { fetchAsHolder, fetchOwnIp, fetchRipeOrgName } from "./ripe";
 
 type PostHogLike = {
     register(properties: object): void;
@@ -16,7 +16,7 @@ async function lookup(signal: AbortSignal): Promise<CompanyResult | null> {
     if (!ip) return null;
     const [as, ripeName] = await Promise.all([
         fetchAsHolder(ip, signal),
-        fetchRipeOrgName(networkPrefix(ip), signal),
+        fetchRipeOrgName(ip, signal),
     ]);
     return pickCompany(ripeName, as);
 }

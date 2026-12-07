@@ -9,6 +9,7 @@ import {
     fetchOwnIp,
     fetchRipeOrgName,
     networkPrefix,
+    networkRange,
     parseAsHolder,
     parseOwnIp,
     parseRipeOrgName,
@@ -25,6 +26,14 @@ describe("networkPrefix", () => {
 
     it("fills groups that the compression left out", () => {
         expect(networkPrefix("2001:db8::1")).toBe("2001:db8:0::");
+    });
+
+    it("writes an IPv4 /24 as the range the RIPE database expects", () => {
+        expect(networkRange("84.150.12.77")).toBe("84.150.12.0 - 84.150.12.255");
+    });
+
+    it("writes an IPv6 /48 in CIDR notation", () => {
+        expect(networkRange("2a02:810d:4b3f:a100::1")).toBe("2a02:810d:4b3f::/48");
     });
 
     it("cuts a full IPv6 address to its /48", () => {
@@ -53,17 +62,17 @@ describe("parsers", () => {
     });
 
     it("reads the organisation name of the network", () => {
-        expect(parseRipeOrgName(ripeSearchRipeNcc)).toBe(
+        expect(parseRipeOrgName(ripeSearchRipeNcc, "193.0.6.139")).toBe(
             "Reseaux IP Europeens Network Coordination Centre (RIPE NCC)",
         );
     });
 
     it("returns null for an IPv4 network outside the RIPE region", () => {
-        expect(parseRipeOrgName(ripeSearchNonRipe)).toBeNull();
+        expect(parseRipeOrgName(ripeSearchNonRipe, "8.8.8.8")).toBeNull();
     });
 
     it("returns null for an IPv6 network outside the RIPE region", () => {
-        expect(parseRipeOrgName(ripeSearchIanaV6)).toBeNull();
+        expect(parseRipeOrgName(ripeSearchIanaV6, "2001:4860:4860::8888")).toBeNull();
     });
 
     it("falls back to descr when the network has no organisation", () => {
@@ -74,6 +83,7 @@ describe("parsers", () => {
                         type: "inetnum",
                         attributes: {
                             attribute: [
+                                { name: "inetnum", value: "198.51.100.0 - 198.51.100.255" },
                                 { name: "netname", value: "EXAMPLE-NET" },
                                 { name: "descr", value: "Example GmbH" },
                             ],
@@ -82,11 +92,68 @@ describe("parsers", () => {
                 ],
             },
         };
-        expect(parseRipeOrgName(json)).toBe("Example GmbH");
+        expect(parseRipeOrgName(json, "198.51.100.7")).toBe("Example GmbH");
     });
 
     it("returns null for an answer it does not know", () => {
-        expect(parseRipeOrgName({ errormessages: {} })).toBeNull();
+        expect(parseRipeOrgName({ errormessages: {} }, "198.51.100.7")).toBeNull();
+    });
+
+    const network = (type: string, range: string, netname: string, org?: string) => ({
+        type,
+        attributes: {
+            attribute: [
+                { name: type, value: range },
+                { name: "netname", value: netname },
+                ...(org ? [{ name: "org", value: org }] : []),
+            ],
+        },
+    });
+    const organisation = (handle: string, name: string) => ({
+        type: "organisation",
+        attributes: {
+            attribute: [
+                { name: "organisation", value: handle },
+                { name: "org-name", value: name },
+            ],
+        },
+    });
+
+    it("picks the assignment that holds the address, among several in one /24", () => {
+        const json = {
+            objects: {
+                object: [
+                    network("inetnum", "198.51.0.0 - 198.51.255.255", "PROVIDER-NET", "ORG-P1"),
+                    organisation("ORG-P1", "Provider AG"),
+                    network("inetnum", "198.51.100.0 - 198.51.100.31", "NET-A", "ORG-A1"),
+                    organisation("ORG-A1", "Alpha GmbH"),
+                    network("inetnum", "198.51.100.32 - 198.51.100.39", "NET-B", "ORG-B1"),
+                    organisation("ORG-B1", "Beta GmbH"),
+                ],
+            },
+        };
+        expect(parseRipeOrgName(json, "198.51.100.35")).toBe("Beta GmbH");
+        expect(parseRipeOrgName(json, "198.51.100.3")).toBe("Alpha GmbH");
+        expect(parseRipeOrgName(json, "198.51.100.200")).toBe("Provider AG");
+    });
+
+    it("picks the IPv6 assignment that holds the address", () => {
+        const json = {
+            objects: {
+                object: [
+                    network("inet6num", "2001:db8::/32", "PROVIDER-V6", "ORG-P1"),
+                    organisation("ORG-P1", "Provider AG"),
+                    network("inet6num", "2001:db8:4b3f:a100::/56", "NET-C", "ORG-C1"),
+                    organisation("ORG-C1", "Gamma SE"),
+                ],
+            },
+        };
+        expect(parseRipeOrgName(json, "2001:db8:4b3f:a1ff::1")).toBe("Gamma SE");
+        expect(parseRipeOrgName(json, "2001:db8:4b3f:a200::1")).toBe("Provider AG");
+    });
+
+    it("returns null when no network holds the address", () => {
+        expect(parseRipeOrgName(ripeSearchRipeNcc, "198.51.100.7")).toBeNull();
     });
 });
 
@@ -106,14 +173,18 @@ describe("fetch functions", () => {
         const signal = new AbortController().signal;
         await fetchOwnIp(signal);
         await fetchAsHolder("84.150.12.77", signal);
-        await fetchRipeOrgName(networkPrefix("84.150.12.77"), signal);
+        await fetchRipeOrgName("84.150.12.77", signal);
 
-        const urls = fetchMock.mock.calls.map((call) => String(call[0]));
-        expect(urls).toHaveLength(3);
+        const urls = fetchMock.mock.calls.map((call) => decodeURIComponent(String(call[0])));
+        expect(urls).toHaveLength(4);
         for (const url of urls) expect(url).toContain("sourceapp=unvibe-homepage");
-        const dbUrl = urls.find((u) => u.startsWith("https://rest.db.ripe.net/"));
-        expect(dbUrl).toContain("query-string=84.150.12.0");
-        expect(dbUrl).not.toContain("84.150.12.77");
+        const dbUrls = urls.filter((u) => u.startsWith("https://rest.db.ripe.net/"));
+        expect(dbUrls).toHaveLength(2);
+        for (const url of dbUrls) {
+            expect(url.replaceAll("+", " ")).toContain("query-string=84.150.12.0 - 84.150.12.255");
+            expect(url).not.toContain("84.150.12.77");
+        }
+        expect(dbUrls.some((u) => u.includes("flags=all-more"))).toBe(true);
     });
 
     it("returns null on an error answer", async () => {
@@ -123,7 +194,7 @@ describe("fetch functions", () => {
 
     it("reads the parsed answer", async () => {
         stubFetch(ripeSearchRipeNcc);
-        expect(await fetchRipeOrgName("193.0.6.0", new AbortController().signal)).toContain(
+        expect(await fetchRipeOrgName("193.0.6.139", new AbortController().signal)).toContain(
             "RIPE NCC",
         );
     });

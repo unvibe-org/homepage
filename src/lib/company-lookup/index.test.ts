@@ -92,9 +92,9 @@ describe("runCompanyLookup", () => {
 });
 
 describe("lookupCompany", () => {
-    it("asks the RIPE database for the network prefix only", async () => {
+    it("asks the RIPE database about the visitor's network", async () => {
         await lookupCompany();
-        expect(ripeOrgName).toHaveBeenCalledWith("84.150.12.0", expect.anything());
+        expect(ripeOrgName).toHaveBeenCalledWith("84.150.12.77", expect.anything());
     });
 
     it("returns nothing when the address is unknown", async () => {
