@@ -1,0 +1,174 @@
+{
+  "service" : {
+    "name" : "search"
+  },
+  "parameters" : {
+    "inverse-lookup" : { },
+    "type-filters" : {
+      "type-filter" : [ {
+        "id" : "inetnum"
+      }, {
+        "id" : "inet6num"
+      } ]
+    },
+    "flags" : {
+      "flag" : [ {
+        "value" : "no-personal"
+      } ]
+    },
+    "query-strings" : {
+      "query-string" : [ {
+        "value" : "8.8.8.0"
+      } ]
+    },
+    "sources" : { }
+  },
+  "objects" : {
+    "object" : [ {
+      "type" : "inetnum",
+      "link" : {
+        "type" : "locator",
+        "href" : "https://rest.db.ripe.net/ripe/inetnum/6.0.0.0 - 9.128.255.255"
+      },
+      "source" : {
+        "id" : "ripe"
+      },
+      "primary-key" : {
+        "attribute" : [ {
+          "name" : "inetnum",
+          "value" : "6.0.0.0 - 9.128.255.255"
+        } ]
+      },
+      "attributes" : {
+        "attribute" : [ {
+          "name" : "inetnum",
+          "value" : "6.0.0.0 - 9.128.255.255"
+        }, {
+          "name" : "netname",
+          "value" : "NON-RIPE-NCC-MANAGED-ADDRESS-BLOCK"
+        }, {
+          "name" : "descr",
+          "value" : "IPv4 address block not managed by the RIPE NCC"
+        }, {
+          "name" : "remarks",
+          "value" : "------------------------------------------------------"
+        }, {
+          "name" : "remarks",
+          "value" : ""
+        }, {
+          "name" : "remarks",
+          "value" : "For registration information,"
+        }, {
+          "name" : "remarks",
+          "value" : "you can consult the following sources:"
+        }, {
+          "name" : "remarks",
+          "value" : ""
+        }, {
+          "name" : "remarks",
+          "value" : "IANA"
+        }, {
+          "name" : "remarks",
+          "value" : "http://www.iana.org/assignments/ipv4-address-space"
+        }, {
+          "name" : "remarks",
+          "value" : "http://www.iana.org/assignments/iana-ipv4-special-registry"
+        }, {
+          "name" : "remarks",
+          "value" : "http://www.iana.org/assignments/ipv4-recovered-address-space"
+        }, {
+          "name" : "remarks",
+          "value" : ""
+        }, {
+          "name" : "remarks",
+          "value" : "AFRINIC (Africa)"
+        }, {
+          "name" : "remarks",
+          "value" : "http://www.afrinic.net/ whois.afrinic.net"
+        }, {
+          "name" : "remarks",
+          "value" : ""
+        }, {
+          "name" : "remarks",
+          "value" : "APNIC (Asia Pacific)"
+        }, {
+          "name" : "remarks",
+          "value" : "http://www.apnic.net/ whois.apnic.net"
+        }, {
+          "name" : "remarks",
+          "value" : ""
+        }, {
+          "name" : "remarks",
+          "value" : "ARIN (Northern America)"
+        }, {
+          "name" : "remarks",
+          "value" : "http://www.arin.net/ whois.arin.net"
+        }, {
+          "name" : "remarks",
+          "value" : ""
+        }, {
+          "name" : "remarks",
+          "value" : "LACNIC (Latin America and the Carribean)"
+        }, {
+          "name" : "remarks",
+          "value" : "http://www.lacnic.net/ whois.lacnic.net"
+        }, {
+          "name" : "remarks",
+          "value" : ""
+        }, {
+          "name" : "remarks",
+          "value" : "------------------------------------------------------"
+        }, {
+          "name" : "country",
+          "value" : "EU",
+          "comment" : "Country is really world wide"
+        }, {
+          "link" : {
+            "type" : "locator",
+            "href" : "https://rest.db.ripe.net/ripe/role/IANA1-RIPE"
+          },
+          "name" : "admin-c",
+          "value" : "IANA1-RIPE",
+          "referenced-type" : "role"
+        }, {
+          "link" : {
+            "type" : "locator",
+            "href" : "https://rest.db.ripe.net/ripe/role/IANA1-RIPE"
+          },
+          "name" : "tech-c",
+          "value" : "IANA1-RIPE",
+          "referenced-type" : "role"
+        }, {
+          "name" : "status",
+          "value" : "ALLOCATED UNSPECIFIED"
+        }, {
+          "link" : {
+            "type" : "locator",
+            "href" : "https://rest.db.ripe.net/ripe/mntner/RIPE-NCC-HM-MNT"
+          },
+          "name" : "mnt-by",
+          "value" : "RIPE-NCC-HM-MNT",
+          "referenced-type" : "mntner"
+        }, {
+          "name" : "created",
+          "value" : "2024-12-09T14:26:02Z"
+        }, {
+          "name" : "last-modified",
+          "value" : "2024-12-09T14:26:02Z"
+        }, {
+          "name" : "source",
+          "value" : "RIPE"
+        } ]
+      }
+    } ]
+  },
+  "terms-and-conditions" : {
+    "type" : "locator",
+    "href" : "https://docs.db.ripe.net/terms-conditions.html"
+  },
+  "version" : {
+    "version" : "1.125",
+    "timestamp" : "2026-11-20T10:19:03Z",
+    "commit-id" : "1c96e86"
+  }
+}
