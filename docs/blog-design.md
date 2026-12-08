@@ -40,13 +40,14 @@ problem takes the production readiness check or writes to us.
   copy in `src/content/blog/<slug>.md` is what gets published; it changes by
   PR like the rest of the site. `AGENTS.md` says so.
 - **Frontmatter.** `title`, an optional `subtitle` (shown under the
-  title on the post page), `description` (meta and index teaser), `date`.
+  title on the post page), an optional `agentPrompt` (a prompt
+  the reader can copy into a coding agent, shown under the subtitle), `description` (meta and index teaser), `date`.
   The slug is the file name without the date.
 - **Index `/blog/`.** Same shell as `/guide/`: the terminal prompt line
   (`$ ls blog/`), a short headline, then one row per post with date, title,
   and teaser.
 - **Post page.** Prompt line (`$ cat <slug>.md`), date and reading time,
-  title, subtitle, then the body set for reading: narrower column, larger line height,
+  title, subtitle, the copy box for `agentPrompt`, then the body set for reading: narrower column, larger line height,
   amber section headings, numbered steps with the step name in bold on its
   own line.
 - **End of every post.** A card with the primary button "Take the production
@@ -54,8 +55,8 @@ problem takes the production readiness check or writes to us.
   "Or write to us" (`contactEmail` in `src/data/blog.ts`).
 - **Header.** A "Blog" link next to "the guide". On blog pages the header
   button points to the readiness check instead of the booking call.
-- **Analytics.** PostHog events for the check and the contact link, with the
-  post slug.
+- **Analytics.** PostHog events for the check, the contact link, and a copied
+  agent prompt (`agent_prompt_copied`), with the post slug.
 
 ## Left to the builder
 

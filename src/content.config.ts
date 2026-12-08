@@ -9,6 +9,8 @@ const blog = defineCollection({
     schema: z.object({
         title: z.string(),
         subtitle: z.string().optional(),
+        // A prompt the reader can paste into a coding agent, shown under the title.
+        agentPrompt: z.string().optional(),
         description: z.string(),
         date: z.coerce.date(),
     }),
