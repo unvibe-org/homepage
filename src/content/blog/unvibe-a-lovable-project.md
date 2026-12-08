@@ -88,4 +88,9 @@ At the back-office client, bug reports went down by more than 80 percent. The pe
 
 ## Where we can help
 
-Every step above can be done while the tool stays in use, and none of them needs a rewrite. Some of you want to do most of it yourselves. For you, we look at the tool together, write down the risks and the concrete to-dos, and leave you prompts you can run again on your own. Others want someone else to take care of it. For you, we do the work and hand back a tool that keeps running. Either way, the first step is a short call.
+You can take every step above while your team keeps using the tool, and none of them means starting over. We help in two ways:
+
+- **You do the steps, with our help.** We look at the tool with you, write down the risks and what to do about each one, and leave you prompts you can run again.
+- **We do the steps for you.** You get the tool back with the steps in place, and it keeps running the whole time.
+
+Both start with a short call.
