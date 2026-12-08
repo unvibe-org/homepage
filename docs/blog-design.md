@@ -50,6 +50,10 @@ problem takes the production readiness check or writes to us.
   title, subtitle, the copy box for `agentPrompt`, then the body set for reading: narrower column, larger line height,
   amber section headings, numbered steps with the step name in bold on its
   own line.
+- **The reader's questions.** A list wrapped in `<div class="fears">`, each
+  item opening with the question in bold, shows as cards: the question in
+  large type, the explanation below it. For the questions a reader should
+  recognize as their own while skimming.
 - **End of every post.** A card with the primary button "Take the production
   readiness check →" (`https://tally.so/r/QK9d4p`) and a secondary link
   "Or write to us" (`contactEmail` in `src/data/blog.ts`).

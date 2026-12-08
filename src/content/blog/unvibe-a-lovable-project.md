@@ -17,10 +17,14 @@ agentPrompt: |
 
 We recently had two engagements with companies that solved an internal problem with a vibe-coded project and over time the vibe-coded project became crucial for their business. Along with this relevance, not only the price tag of the used tool became really high, but also questions and fears came up. Each of them has a name in software engineering:
 
-- "Is the app down again?" That's _Reliability_, the ability of a system to keep working correctly, even when parts of it fail.
-- "Is our system secure enough to handle all of our internal data?" That's _Security_, the ability of a system to keep its data confidential and intact, and to stay available to the people who need it.
-- "Will our next change break the whole system (again)?" That's _Maintainability_, the ability of a system to be changed without breaking the features that already work.
-- "Is our system safe to continue growing?" That's _Scalability_, the ability of a system to handle more users and more data while staying fast and affordable.
+<div class="fears">
+
+- **"Is the app down again?"** That's _Reliability_, the ability of a system to keep working correctly, even when parts of it fail.
+- **"Is our system secure enough to handle all of our internal data?"** That's _Security_, the ability of a system to keep its data confidential and intact, and to stay available to the people who need it.
+- **"Will our next change break the whole system (again)?"** That's _Maintainability_, the ability of a system to be changed without breaking the features that already work.
+- **"Is our system safe to continue growing?"** That's _Scalability_, the ability of a system to handle more users and more data while staying fast and affordable.
+
+</div>
 
 Altogether those abilities are considered to be the non-functional requirements of a system, and it's exactly those that get very little attention when a project is vibe-coded.
 

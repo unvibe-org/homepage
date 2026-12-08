@@ -200,6 +200,43 @@ const canonical = `https://unvibe.org/blog/${post.id}/`;
         color: var(--amber);
     }
 
+    /* The reader's fears at the top of a post: each quote in large type on
+       its own card, so a skimming reader recognizes their own question. */
+    .prose :global(.fears ul) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 8px 0 36px;
+    }
+    .prose :global(.fears ul > li) {
+        padding: 22px 22px 20px;
+        margin: 0;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-strong);
+        border-top: 3px solid var(--amber);
+        border-radius: var(--radius);
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--text-secondary);
+    }
+    .prose :global(.fears ul > li)::before {
+        content: none;
+    }
+    .prose :global(.fears ul > li > strong:first-child) {
+        display: block;
+        margin-bottom: 14px;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.35;
+        letter-spacing: -0.4px;
+        color: var(--text-primary);
+    }
+    .prose :global(.fears em) {
+        font-style: normal;
+        font-weight: 600;
+        color: var(--amber-light);
+    }
+
     /* Numbered steps: the number in a gutter, the step name in bold on its
        own line, the explanation below. */
     .prose :global(ol) {
@@ -254,6 +291,11 @@ const canonical = `https://unvibe.org/blog/${post.id}/`;
     @media (max-width: 900px) {
         main {
             padding: 88px 24px 60px;
+        }
+    }
+    @media (max-width: 640px) {
+        .prose :global(.fears ul) {
+            grid-template-columns: 1fr;
         }
     }
     @media (max-width: 480px) {
