@@ -6,14 +6,13 @@ date: 2026-11-24
 agentPrompt: |
   Read https://unvibe.org/blog/unvibe-a-lovable-project/ and help me apply it to this project.
 
-  1. Look at the repository first: the stack, where the database lives, and what is already in place (Git, CI, tests, pre-commit hooks, AGENTS.md).
-  2. Ask me whether I write code myself and whether a developer works on this project.
-  3. Make a to-do list from the steps in the article, in the article's order. For each step, note whether it is done, what is missing, and who can do it: you, me, or a developer.
-  4. Change nothing in the code until step 1 of the article is done: the data is backed up and one restore has been tested.
-  5. Work through the list one step at a time. Make each change on its own branch, explain it to me in plain words, and wait for my OK before the next step.
-  6. Ask me before you delete anything, change the database, or touch keys, passwords, or user data. Never run anything against the production database.
-  7. When a step needs a developer, or you find a security problem such as an exposed API key or a table without access rules, stop. Tell me what the risk is and what a developer would do about it. If I have no developer, point me to the section "Where we can help" in the article.
-  8. At the end, give me a short report: what is done, what is still open, and which risks remain.
+  1. Look at the repository, then ask me whether I write code myself and whether a developer works on this project.
+  2. Make a to-do list from the steps in the article, in their order. For each step, note whether it is done and who can do it: you, me, or a developer.
+  3. Change nothing until the data is backed up and one restore has been tested.
+  4. Work through the list one step at a time. Make each change on its own branch, explain it in plain words, and wait for my OK.
+  5. Ask me before you delete anything, change the database, or touch keys or user data. Never touch the production database.
+  6. When a step needs a developer, or you find a security problem, stop. Tell me what the risk is and what a developer would do about it.
+  7. At the end, tell me what is done, what is still open, and which risks remain.
 ---
 
 We recently had two engagements with companies that solved an internal problem with a vibe-coded project and over time the vibe-coded project became crucial for their business. Along with this relevance, not only the price tag of the used tool became really high, but also questions and fears came up. Each of them has a name in software engineering:
