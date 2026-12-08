@@ -1,0 +1,178 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsletterSignup from "../../components/NewsletterSignup.astro";
+import { getIssues } from "../../data/newsletter";
+import { formatDate } from "../../data/blog";
+
+const issues = await getIssues();
+const description =
+    "Short notes from our daily work with coding agents, by email. Subscribe, and read every issue we sent.";
+---
+
+<BaseLayout
+    title="Newsletter · unvibe"
+    description={description}
+    canonical="https://unvibe.org/newsletter/"
+    ogTitle="The unvibe newsletter"
+    ogDescription={description}
+    ogImage="/public/og-image.png?v=2"
+>
+    <main>
+        <div class="hero-prompt">
+            <span class="path">~/unvibe</span>
+            <span class="cmd">$ ls newsletter/</span>
+        </div>
+
+        <h1 class="nl-headline">the newsletter<span class="dot">.</span></h1>
+
+        <p class="nl-subhead">short notes from our work with coding agents.</p>
+
+        <p class="nl-desc">
+            We work with coding agents every day in our main jobs. The
+            newsletter carries what we would tell a colleague about it: a
+            technique one of us started using, a tool we tried, a new video, or
+            a skill you can install. Each issue has three short items.
+        </p>
+
+        <NewsletterSignup placement="newsletter_page" />
+
+        <h2 class="archive-title">Past issues</h2>
+
+        <ol class="issue-list">
+            {
+                issues.map((issue) => (
+                    <li>
+                        <a href={`/newsletter/${issue.id}/`} class="issue-row">
+                            <time
+                                class="issue-date"
+                                datetime={formatDate(issue.data.date)}
+                            >
+                                {formatDate(issue.data.date)}
+                            </time>
+                            <span class="issue-title">{issue.data.title}</span>
+                            <span class="issue-teaser">
+                                {issue.data.description}
+                            </span>
+                        </a>
+                    </li>
+                ))
+            }
+        </ol>
+    </main>
+</BaseLayout>
+
+<style>
+    main {
+        max-width: 860px;
+        padding: 112px 48px 80px;
+    }
+
+    .hero-prompt {
+        font-size: 12px;
+        color: var(--text-tertiary);
+        margin-bottom: 28px;
+        letter-spacing: 0.3px;
+    }
+    .hero-prompt .path {
+        color: var(--green);
+    }
+    .hero-prompt .cmd {
+        color: var(--text-secondary);
+    }
+
+    .nl-headline {
+        font-size: clamp(44px, 6vw, 72px);
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -2px;
+        color: var(--text-primary);
+        margin-bottom: 20px;
+    }
+    .nl-headline .dot {
+        color: var(--amber);
+    }
+    .nl-subhead {
+        font-size: clamp(15px, 1.8vw, 20px);
+        color: var(--amber);
+        line-height: 1.4;
+        margin-bottom: 24px;
+        font-weight: 300;
+    }
+    .nl-desc {
+        font-size: 16px;
+        color: var(--text-secondary);
+        font-weight: 300;
+        line-height: 1.85;
+        max-width: 620px;
+        margin-bottom: 36px;
+    }
+
+    .archive-title {
+        font-size: 12px;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--text-muted);
+        margin-top: 80px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .issue-list {
+        list-style: none;
+    }
+    .issue-list li {
+        border-bottom: 1px solid var(--border);
+    }
+    .issue-row {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        column-gap: 32px;
+        row-gap: 8px;
+        padding: 28px 0;
+        color: inherit;
+    }
+    .issue-date {
+        grid-row: 1 / span 2;
+        font-size: 12px;
+        color: var(--text-muted);
+        letter-spacing: 0.3px;
+        padding-top: 5px;
+    }
+    .issue-title {
+        font-size: clamp(18px, 2.2vw, 22px);
+        font-weight: 700;
+        letter-spacing: -0.6px;
+        line-height: 1.25;
+        color: var(--text-primary);
+        transition: color 0.2s var(--ease);
+    }
+    .issue-teaser {
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 1.75;
+        color: var(--text-secondary);
+        max-width: 600px;
+    }
+    .issue-row:hover .issue-title {
+        color: var(--amber);
+    }
+
+    @media (max-width: 900px) {
+        main {
+            padding: 88px 24px 60px;
+        }
+        .issue-row {
+            grid-template-columns: 1fr;
+        }
+        .issue-date {
+            grid-row: auto;
+            padding-top: 0;
+        }
+    }
+    @media (max-width: 480px) {
+        main {
+            padding: 76px 16px 48px;
+        }
+    }
+</style>

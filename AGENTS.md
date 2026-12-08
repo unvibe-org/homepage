@@ -34,6 +34,18 @@ like every other page. `docs/blog-design.md` has the design.
 - A client quote goes in only with consent recorded in
   `workshops/crm/testimonials-tracker.md`.
 
+## Newsletter
+`/newsletter/` describes the newsletter, carries the MailerLite signup form, and lists
+every issue sent. Issues are drafted in the workshops repo, in
+`2-marketing/channels/newsletter/`. After an issue is sent, its published copy goes
+into `src/content/newsletter/YYYY-MM.md` by pull request.
+
+- Frontmatter: `title` (the subject line), `description` (the preview text), `date`
+  (the day MailerLite sent it).
+- Each item heading becomes a `##` heading without its number. Leave out the `---`
+  separators and the `unvibe.org` sign-off line.
+- Drop UTM parameters from links. Images go in `public/public/newsletter/`.
+
 ## Development Process
 - Dev server: `npm run dev` → http://localhost:4321 (Astro, hot-reloads). Leave it running.
 - After any code change, validate it YOURSELF before reporting done — don't ask the user to eyeball it:

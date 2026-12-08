@@ -1,0 +1,195 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsletterSignup from "../../components/NewsletterSignup.astro";
+import { getIssues, type Issue } from "../../data/newsletter";
+import { formatDate } from "../../data/blog";
+
+export async function getStaticPaths() {
+    const issues = await getIssues();
+    return issues.map((issue) => ({
+        params: { slug: issue.id },
+        props: { issue },
+    }));
+}
+
+interface Props {
+    issue: Issue;
+}
+const { issue } = Astro.props;
+const { Content } = await render(issue);
+const { title, description, date } = issue.data;
+const canonical = `https://unvibe.org/newsletter/${issue.id}/`;
+---
+
+<BaseLayout
+    title={`${title} · unvibe newsletter`}
+    description={description}
+    canonical={canonical}
+    ogTitle={title}
+    ogDescription={description}
+    ogImage="/public/og-image.png?v=2"
+    twitterTitle={title}
+    twitterDescription={description}
+    twitterImage="/public/og-image.png?v=2"
+>
+    <main>
+        <div class="hero-prompt">
+            <span class="path">~/unvibe</span>
+            <span class="cmd">$ cat newsletter/{issue.id}.md</span>
+        </div>
+
+        <article>
+            <header class="issue-header">
+                <p class="issue-meta">
+                    Sent <time datetime={formatDate(date)}>{formatDate(date)}</time>
+                </p>
+                <h1 class="issue-title">{title}</h1>
+            </header>
+
+            <div class="prose">
+                <Content />
+            </div>
+        </article>
+
+        <aside class="issue-signup">
+            <h2 class="issue-signup-title">Get the next issue by email.</h2>
+            <NewsletterSignup placement="newsletter_issue" />
+        </aside>
+
+        <a href="/newsletter/" class="back-link">← All issues</a>
+    </main>
+</BaseLayout>
+
+<style>
+    main {
+        max-width: 860px;
+        padding: 112px 48px 80px;
+    }
+
+    .hero-prompt {
+        font-size: 12px;
+        color: var(--text-tertiary);
+        margin-bottom: 40px;
+        letter-spacing: 0.3px;
+    }
+    .hero-prompt .path {
+        color: var(--green);
+    }
+    .hero-prompt .cmd {
+        color: var(--text-secondary);
+    }
+
+    article {
+        max-width: 700px;
+    }
+
+    .issue-header {
+        margin-bottom: 40px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid var(--border);
+    }
+    .issue-meta {
+        font-size: 12px;
+        color: var(--text-muted);
+        letter-spacing: 0.3px;
+        margin-bottom: 16px;
+    }
+    .issue-title {
+        font-size: clamp(28px, 4vw, 44px);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -1.4px;
+        color: var(--text-primary);
+    }
+
+    /* Markdown body. Content is rendered HTML, so selectors go through
+       :global() inside the scoped .prose wrapper. */
+    .prose {
+        font-size: 15px;
+        font-weight: 300;
+        line-height: 1.9;
+        color: var(--text-primary);
+    }
+    .prose :global(p) {
+        margin-bottom: 22px;
+    }
+    .prose :global(strong) {
+        font-weight: 600;
+    }
+    .prose :global(a) {
+        color: var(--amber);
+        border-bottom: 1px solid var(--amber-glow-strong);
+    }
+    .prose :global(a:hover) {
+        color: var(--amber-light);
+        border-color: var(--amber-light);
+    }
+    .prose :global(a:has(img)) {
+        border-bottom: none;
+    }
+    .prose :global(img) {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+    }
+    .prose :global(code) {
+        font-family: var(--font);
+        font-size: 0.92em;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        padding: 1px 5px;
+    }
+    .prose :global(h2) {
+        font-size: clamp(19px, 2.4vw, 23px);
+        font-weight: 700;
+        letter-spacing: -0.6px;
+        line-height: 1.25;
+        color: var(--amber);
+        margin: 48px 0 18px;
+    }
+
+    .issue-signup {
+        margin-top: 64px;
+        padding: 32px 36px 36px;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-strong);
+        border-left: 3px solid var(--amber);
+        border-radius: var(--radius);
+        max-width: 700px;
+    }
+    .issue-signup-title {
+        font-size: clamp(20px, 2.6vw, 24px);
+        font-weight: 700;
+        letter-spacing: -0.6px;
+        color: var(--text-primary);
+        margin-bottom: 20px;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 40px;
+        font-size: 13px;
+        color: var(--text-secondary);
+    }
+    .back-link:hover {
+        color: var(--amber);
+    }
+
+    @media (max-width: 900px) {
+        main {
+            padding: 88px 24px 60px;
+        }
+    }
+    @media (max-width: 480px) {
+        main {
+            padding: 76px 16px 48px;
+        }
+        .issue-signup {
+            padding: 24px 20px 28px;
+        }
+    }
+</style>
