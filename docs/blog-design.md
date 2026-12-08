@@ -54,6 +54,10 @@ problem takes the production readiness check or writes to us.
   item opening with the question in bold, shows the question in large type
   and the explanation below it. For the questions a reader should
   recognize as their own while skimming.
+- **Report template.** `public/report-template.html` is the page the agent
+  prompt of the Lovable post fills in: the scorecard of all steps, in the
+  site's look, with a contact link on every step that needs a developer.
+  Its top comment tells the agent how to fill it in.
 - **End of every post.** A card with the primary button "Take the production
   readiness check →" (`https://tally.so/r/QK9d4p`) and a secondary link
   "Or write to us" (`contactEmail` in `src/data/blog.ts`).

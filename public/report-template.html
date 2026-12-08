@@ -1,0 +1,223 @@
+<!doctype html>
+<!--
+Notes for the coding agent that fills in this report.
+
+The reader runs a tool built with Lovable or a similar tool and usually does
+not write code. Write for them: plain words, short sentences, and the file or
+setting each finding comes from.
+
+1. Replace every {{PLACEHOLDER}}. Keep the structure, the styles, and every
+   link that these notes do not tell you to remove.
+2. HEADLINE: one sentence with how many steps are in place and the most
+   urgent problem, for example "2 of 11 steps are in place. One problem
+   needs a developer this week."
+3. Each row of the table has a status. Use exactly one of these:
+     <span class="status done">✓ Done</span>
+     <span class="status partly">● Partly</span>
+     <span class="status missing">✕ Missing</span>
+     <span class="status critical">✕ Critical</span>
+   Use "critical" only for a security problem that a developer has to fix
+   right away. Give a critical row the class "critical" on its <tr> too.
+4. "Who can do it" comes from the article. For a step that is done, replace
+   that cell with "Nothing to do" and remove its link.
+5. The section "fix-first" holds the most urgent problem. If nothing is
+   urgent, delete the whole <section class="fix-first">.
+6. Never copy a key, password, token, or personal data into the report.
+   Name the file and the line instead. The reader may share this page.
+7. Delete these notes when you are done.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readiness report: {{PROJECT}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #0d0f11;
+    --card: #1e2227;
+    --text: #e8e4df;
+    --muted: #9b9690;
+    --amber: #da7756;
+    --amber-light: #e8956f;
+    --green: #7ec699;
+    --red: #e06c75;
+    --line: rgba(255, 255, 255, 0.08);
+    --font: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+a { color: var(--amber-light); }
+a:hover { color: #f3b08f; }
+code { font-family: var(--font); font-size: 0.95em; color: var(--text); }
+main { max-width: 1120px; margin: 0 auto; padding: 48px 40px 72px; display: flex; flex-direction: column; gap: 40px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; }
+.path { color: var(--green); }
+.cmd { color: var(--muted); }
+.wordmark { font-size: 16px; font-weight: 700; }
+.dot { color: var(--amber); }
+.intro { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { margin: 0; font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--amber); }
+h1 { margin: 0; max-width: 900px; font-size: clamp(28px, 4vw, 38px); line-height: 1.15; letter-spacing: -1.5px; font-weight: 700; }
+.lead { margin: 0; max-width: 760px; font-size: 14px; font-weight: 300; line-height: 1.75; color: var(--muted); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 12px; color: var(--muted); }
+.facts b { font-weight: 400; color: var(--text); }
+.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.count { background: var(--card); border-radius: 6px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; }
+.count strong { font-size: 40px; line-height: 1.1; }
+.count span { font-size: 12px; color: var(--muted); }
+.count.done strong { color: var(--green); }
+.count.partly strong { color: var(--amber-light); }
+.count.missing strong { color: var(--red); }
+.fix-first { border: 1px solid rgba(224, 108, 117, 0.45); background: rgba(224, 108, 117, 0.07); border-radius: 6px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+.fix-first div { display: flex; flex-direction: column; gap: 8px; flex: 1 1 520px; min-width: 0; }
+.fix-first .label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); }
+.fix-first .title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.45; }
+.fix-first .detail { margin: 0; font-size: 13px; font-weight: 300; line-height: 1.7; color: var(--muted); }
+.button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; background: var(--amber); color: var(--bg); border-radius: 4px; font-size: 13px; font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--amber-light); color: var(--bg); }
+h2 { margin: 0 0 12px; font-size: 18px; font-weight: 600; }
+.table-box { overflow-x: auto; }
+table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 13px; line-height: 1.6; }
+th { padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+td { padding: 14px 12px; vertical-align: top; border-top: 1px solid var(--line); }
+tr:last-child td { border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+td.step { width: 230px; font-weight: 600; }
+td.state { width: 110px; white-space: nowrap; }
+td.found { font-weight: 300; color: var(--muted); }
+td.who { width: 190px; color: var(--muted); }
+tr.critical td { background: rgba(224, 108, 117, 0.06); }
+.status.done { color: var(--green); }
+.status.partly { color: var(--amber-light); }
+.status.missing, .status.critical { color: var(--red); }
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+@media (max-width: 640px) {
+    main { padding: 32px 20px 56px; }
+    .counts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="topbar">
+<span><span class="path">~/{{PROJECT}}</span> <span class="cmd">$ cat unvibe-report.html</span></span>
+<span class="wordmark">unvibe<span class="dot">.</span></span>
+</div>
+
+<div class="intro">
+<p class="eyebrow">Readiness report · {{PROJECT}} · {{DATE}}</p>
+<h1>{{HEADLINE}}</h1>
+<p class="lead">A coding agent checked this project against the steps in <a href="https://unvibe.org/blog/unvibe-a-lovable-project/">How to unvibe a Lovable project</a>. It changed nothing in the project.</p>
+<div class="facts">
+<span>Stack: <b>{{STACK}}</b></span>
+<span>You write code: <b>{{WRITES_CODE}}</b></span>
+<span>Developer on the project: <b>{{HAS_DEVELOPER}}</b></span>
+</div>
+</div>
+
+<div class="counts">
+<div class="count done"><strong>{{DONE_COUNT}}</strong><span>steps done</span></div>
+<div class="count partly"><strong>{{PARTLY_COUNT}}</strong><span>steps partly done</span></div>
+<div class="count missing"><strong>{{MISSING_COUNT}}</strong><span>steps missing</span></div>
+</div>
+
+<section class="fix-first">
+<div>
+<span class="label">Fix first · step {{FIX_FIRST_STEP}}</span>
+<p class="title">{{FIX_FIRST_TITLE}}</p>
+<p class="detail">{{FIX_FIRST_DETAIL}}</p>
+</div>
+<a class="button" href="mailto:dominik@langmail.me?subject=unvibe%20report%3A%20step%20{{FIX_FIRST_STEP}}">Get help with this →</a>
+</section>
+
+<section>
+<h2>All steps</h2>
+<div class="table-box">
+<table>
+<thead>
+<tr><th>Step</th><th>Status</th><th>What the agent found</th><th>Who can do it</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="step">01 Back up and test the restore</td>
+<td class="state">{{STATUS_01}}</td>
+<td class="found">{{FINDING_01}}</td>
+<td class="who">You for the backups, a developer for the restore<br><a href="mailto:dominik@langmail.me?subject=unvibe%20report%3A%20step%2001">Get help →</a></td>
+</tr>
+<tr>
+<td class="step">02 Version control</td>
+<td class="state">{{STATUS_02}}</td>
+<td class="found">{{FINDING_02}}</td>
+<td class="who">You</td>
+</tr>
+<tr>
+<td class="step">03 A coding agent</td>
+<td class="state">{{STATUS_03}}</td>
+<td class="found">{{FINDING_03}}</td>
+<td class="who">You</td>
+</tr>
+<tr>
+<td class="step">04 Unused code</td>
+<td class="state">{{STATUS_04}}</td>
+<td class="found">{{FINDING_04}}</td>
+<td class="who">You, with a prompt</td>
+</tr>
+<tr>
+<td class="step">05 Basic CI</td>
+<td class="state">{{STATUS_05}}</td>
+<td class="found">{{FINDING_05}}</td>
+<td class="who">Developer<br><a href="mailto:dominik@langmail.me?subject=unvibe%20report%3A%20step%2005">Get help →</a></td>
+</tr>
+<tr>
+<td class="step">06 Agentic review</td>
+<td class="state">{{STATUS_06}}</td>
+<td class="found">{{FINDING_06}}</td>
+<td class="who">Developer, once<br><a href="mailto:dominik@langmail.me?subject=unvibe%20report%3A%20step%2006">Get help →</a></td>
+</tr>
+<tr>
+<td class="step">07 Pre-commit hooks</td>
+<td class="state">{{STATUS_07}}</td>
+<td class="found">{{FINDING_07}}</td>
+<td class="who">Developer<br><a href="mailto:dominik@langmail.me?subject=unvibe%20report%3A%20step%2007">Get help →</a></td>
+</tr>
+<tr>
+<td class="step">08 AGENTS.md and docs</td>
+<td class="state">{{STATUS_08}}</td>
+<td class="found">{{FINDING_08}}</td>
+<td class="who">You, with a prompt</td>
+</tr>
+<tr>
+<td class="step">09 Risk audit and security</td>
+<td class="state">{{STATUS_09}}</td>
+<td class="found">{{FINDING_09}}</td>
+<td class="who">Developer with security experience<br><a href="mailto:dominik@langmail.me?subject=unvibe%20report%3A%20step%2009">Get help →</a></td>
+</tr>
+<tr>
+<td class="step">B1 Development lifecycle</td>
+<td class="state">{{STATUS_B1}}</td>
+<td class="found">{{FINDING_B1}}</td>
+<td class="who">Developer<br><a href="mailto:dominik@langmail.me?subject=unvibe%20report%3A%20step%20B1">Get help →</a></td>
+</tr>
+<tr>
+<td class="step">B2 Data model</td>
+<td class="state">{{STATUS_B2}}</td>
+<td class="found">{{FINDING_B2}}</td>
+<td class="who">Developer<br><a href="mailto:dominik@langmail.me?subject=unvibe%20report%3A%20step%20B2">Get help →</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>
+<span>Made by a coding agent from the article on unvibe.org.</span>
+<span>unvibe<span class="dot">.</span>org</span>
+</footer>
+
+</main>
+</body>
+</html>

@@ -4,15 +4,13 @@ subtitle: Or any other vibe-coded project.
 description: Two companies came to depend on an internal tool built with Lovable. These are the steps we took to make it reliable, secure, and ready to grow, in the order we took them.
 date: 2026-11-24
 agentPrompt: |
-  Read https://unvibe.org/blog/unvibe-a-lovable-project/ and help me apply it to this project.
+  Read https://unvibe.org/blog/unvibe-a-lovable-project/ and check this project against it. Change nothing in the project.
 
-  1. Look at the repository, then ask me whether I write code myself and whether a developer works on this project.
-  2. Make a to-do list from the steps in the article, in their order. For each step, note whether it is done and who can do it: you, me, or a developer.
-  3. Change nothing until the data is backed up and one restore has been tested.
-  4. Work through the list one step at a time. Make each change on its own branch, explain it in plain words, and wait for my OK.
-  5. Ask me before you delete anything, change the database, or touch keys or user data. Never touch the production database.
-  6. When a step needs a developer, or you find a security problem, stop. Tell me what the risk is and what a developer would do about it.
-  7. At the end, tell me what is done, what is still open, and which risks remain.
+  1. Look at the repository: the stack, where the data lives, and what is already in place.
+  2. Ask me what you cannot see in the code, for example whether backups exist and whether a developer works on this project.
+  3. For each step in the article, find out whether it is done, partly done, or missing, what you found (name the file or setting), and who can do the rest: me, me with a prompt, or a developer.
+  4. Download the report template from https://unvibe.org/report-template.html and fill it in, following the notes at its top.
+  5. Publish the report as a claude.ai artifact and give me the link. If you can't, save it as unvibe-report.html in my Downloads folder and open it in my browser.
 ---
 
 We recently had two engagements with companies that solved an internal problem with a vibe-coded project and over time the vibe-coded project became crucial for their business. Along with this relevance, not only the price tag of the used tool became really high, but also questions and fears came up. Each of them has a name in software engineering:
