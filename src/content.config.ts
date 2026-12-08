@@ -16,4 +16,19 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { blog };
+// Published copies of the issues sent with MailerLite, drafted in
+// workshops/2-marketing/channels/newsletter/. The file name is the send month
+// (YYYY-MM) and the URL slug: /newsletter/<slug>/.
+const newsletter = defineCollection({
+    loader: glob({ pattern: "*.md", base: "./src/content/newsletter" }),
+    schema: z.object({
+        // The subject line.
+        title: z.string(),
+        // The preview text.
+        description: z.string(),
+        // The day MailerLite sent the issue.
+        date: z.coerce.date(),
+    }),
+});
+
+export const collections = { blog, newsletter };
