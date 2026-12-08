@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PostCta from "../../components/PostCta.astro";
+import AgentPrompt from "../../components/AgentPrompt.astro";
 import {
     getPosts,
     formatDate,
@@ -20,7 +21,7 @@ interface Props {
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, subtitle, description, date } = post.data;
+const { title, subtitle, agentPrompt, description, date } = post.data;
 const canonical = `https://unvibe.org/blog/${post.id}/`;
 ---
 
@@ -53,6 +54,7 @@ const canonical = `https://unvibe.org/blog/${post.id}/`;
                 </p>
                 <h1 class="post-title">{title}</h1>
                 {subtitle && <p class="post-subtitle">{subtitle}</p>}
+                {agentPrompt && <AgentPrompt prompt={agentPrompt} slug={post.id} />}
             </header>
 
             <div class="prose">
@@ -196,6 +198,34 @@ const canonical = `https://unvibe.org/blog/${post.id}/`;
         position: absolute;
         left: 0;
         color: var(--amber);
+    }
+
+    /* The reader's fears at the top of a post: a bullet list where each
+       question stands out in large type, so a skimming reader recognizes
+       their own question. */
+    .prose :global(.fears ul > li) {
+        margin-bottom: 20px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--text-secondary);
+    }
+    .prose :global(.fears ul > li)::before {
+        font-size: 18px;
+        line-height: 1.35;
+    }
+    .prose :global(.fears ul > li > strong:first-child) {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.35;
+        letter-spacing: -0.4px;
+        color: var(--text-primary);
+    }
+    .prose :global(.fears em) {
+        font-style: normal;
+        font-weight: 600;
+        color: var(--amber-light);
     }
 
     /* Numbered steps: the number in a gutter, the step name in bold on its

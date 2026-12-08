@@ -1,0 +1,109 @@
+---
+interface Props {
+    prompt: string;
+    slug: string;
+}
+const { prompt, slug } = Astro.props;
+---
+
+<aside class="agent-prompt" data-slug={slug}>
+    <div class="agent-prompt-bar">
+        <p class="agent-prompt-hint">
+            Paste this into Claude Code or Codex, started in your project's
+            folder.
+        </p>
+        <button type="button" class="agent-prompt-copy">Copy prompt</button>
+    </div>
+    <pre class="agent-prompt-text">{prompt.trim()}</pre>
+</aside>
+
+<script is:inline>
+    (function () {
+        var box = document.querySelector(".agent-prompt");
+        if (!box) return;
+        var slug = box.getAttribute("data-slug");
+        var text = box.querySelector(".agent-prompt-text");
+        var button = box.querySelector(".agent-prompt-copy");
+
+        function track(method) {
+            window.posthog?.capture("agent_prompt_copied", {
+                placement: "post_top",
+                post: slug,
+                method: method,
+            });
+        }
+
+        button.addEventListener("click", function () {
+            navigator.clipboard.writeText(text.textContent).then(function () {
+                button.textContent = "Copied";
+                setTimeout(function () {
+                    button.textContent = "Copy prompt";
+                }, 2000);
+            });
+            track("button");
+        });
+        text.addEventListener("copy", function () {
+            track("selection");
+        });
+    })();
+</script>
+
+<style>
+    .agent-prompt {
+        margin-top: 32px;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-strong);
+        border-left: 3px solid var(--amber);
+        border-radius: var(--radius);
+    }
+    .agent-prompt-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px 14px 20px;
+        border-bottom: 1px solid var(--border);
+    }
+    .agent-prompt-hint {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--text-secondary);
+    }
+    .agent-prompt-copy {
+        flex-shrink: 0;
+        padding: 8px 16px;
+        background: var(--amber);
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-family: var(--font);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        transition: background 0.2s var(--ease);
+    }
+    .agent-prompt-copy:hover {
+        background: var(--amber-light);
+    }
+    .agent-prompt-text {
+        margin: 0;
+        padding: 18px 20px 20px;
+        font-family: var(--font);
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: var(--text-primary);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 480px) {
+        .agent-prompt-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .agent-prompt-copy {
+            padding: 10px 16px;
+        }
+    }
+</style>

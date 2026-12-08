@@ -3,14 +3,28 @@ title: How to unvibe a Lovable project
 subtitle: Or any other vibe-coded project.
 description: Two companies came to depend on an internal tool built with Lovable. These are the steps we took to make it reliable, secure, and ready to grow, in the order we took them.
 date: 2026-11-24
+agentPrompt: |
+  Read https://unvibe.org/blog/unvibe-a-lovable-project/ and help me apply it to this project.
+
+  1. Look at the repository, then ask me whether I write code myself and whether a developer works on this project.
+  2. Make a to-do list from the steps in the article, in their order. For each step, note whether it is done and who can do it: you, me, or a developer.
+  3. Change nothing until the data is backed up and one restore has been tested.
+  4. Work through the list one step at a time. Make each change on its own branch, explain it in plain words, and wait for my OK.
+  5. Ask me before you delete anything, change the database, or touch keys or user data. Never touch the production database.
+  6. When a step needs a developer, or you find a security problem, stop. Tell me what the risk is and what a developer would do about it.
+  7. At the end, tell me what is done, what is still open, and which risks remain.
 ---
 
 We recently had two engagements with companies that solved an internal problem with a vibe-coded project and over time the vibe-coded project became crucial for their business. Along with this relevance, not only the price tag of the used tool became really high, but also questions and fears came up. Each of them has a name in software engineering:
 
-- "Is the app down again?" That's _Reliability_, the ability of a system to keep working correctly, even when parts of it fail.
-- "Is our system secure enough to handle all of our internal data?" That's _Security_, the ability of a system to keep its data confidential and intact, and to stay available to the people who need it.
-- "Will our next change break the whole system (again)?" That's _Maintainability_, the ability of a system to be changed without breaking the features that already work.
-- "Is our system safe to continue growing?" That's _Scalability_, the ability of a system to handle more users and more data while staying fast and affordable.
+<div class="fears">
+
+- **"Is the app down again?"** That's _Reliability_, the ability of a system to keep working correctly, even when parts of it fail.
+- **"Is our system secure enough to handle all of our internal data?"** That's _Security_, the ability of a system to keep its data confidential and intact, and to stay available to the people who need it.
+- **"Will our next change break the whole system (again)?"** That's _Maintainability_, the ability of a system to be changed without breaking the features that already work.
+- **"Is our system safe to continue growing?"** That's _Scalability_, the ability of a system to handle more users and more data while staying fast and affordable.
+
+</div>
 
 Altogether those abilities are considered to be the non-functional requirements of a system, and it's exactly those that get very little attention when a project is vibe-coded.
 
@@ -78,4 +92,9 @@ At the back-office client, bug reports went down by more than 80 percent. The pe
 
 ## Where we can help
 
-Every step above can be done while the tool stays in use, and none of them needs a rewrite. Some of you want to do most of it yourselves. For you, we look at the tool together, write down the risks and the concrete to-dos, and leave you prompts you can run again on your own. Others want someone else to take care of it. For you, we do the work and hand back a tool that keeps running. Either way, the first step is a short call.
+You can take every step above while your team keeps using the tool, and none of them means starting over. We help in two ways:
+
+- **You do the steps, with our help.** We look at the tool with you, write down the risks and what to do about each one, and leave you prompts you can run again.
+- **We do the steps for you.** You get the tool back with the steps in place, and it keeps running the whole time.
+
+Both start with a short call.
