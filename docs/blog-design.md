@@ -39,18 +39,19 @@ problem takes the production readiness check or writes to us.
 - **Source of truth.** The draft lives in `workshops/2-marketing/blog/`. The
   copy in `src/content/blog/<slug>.md` is what gets published; it changes by
   PR like the rest of the site. `AGENTS.md` says so.
-- **Frontmatter.** `title`, `description` (meta and index teaser), `date`.
+- **Frontmatter.** `title`, an optional `subtitle` (shown under the
+  title on the post page), `description` (meta and index teaser), `date`.
   The slug is the file name without the date.
 - **Index `/blog/`.** Same shell as `/guide/`: the terminal prompt line
   (`$ ls blog/`), a short headline, then one row per post with date, title,
   and teaser.
 - **Post page.** Prompt line (`$ cat <slug>.md`), date and reading time,
-  title, then the body set for reading: narrower column, larger line height,
+  title, subtitle, then the body set for reading: narrower column, larger line height,
   amber section headings, numbered steps with the step name in bold on its
   own line.
 - **End of every post.** A card with the primary button "Take the production
   readiness check →" (`https://tally.so/r/QK9d4p`) and a secondary link
-  "Or write to us" (the footer's contact address).
+  "Or write to us" (`contactEmail` in `src/data/blog.ts`).
 - **Header.** A "Blog" link next to "the guide". On blog pages the header
   button points to the readiness check instead of the booking call.
 - **Analytics.** PostHog events for the check and the contact link, with the
