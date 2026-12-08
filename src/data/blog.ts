@@ -4,7 +4,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 // at a company that does not sell software, so the workshop booking call is
 // the wrong door for them.
 export const readinessCheckUrl = "https://tally.so/r/QK9d4p";
-export const contactEmail = "dominik.grusemann@gmail.com";
+export const contactEmail = "dominik@langmail.me";
 
 export type Post = CollectionEntry<"blog">;
 

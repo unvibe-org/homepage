@@ -1,5 +1,6 @@
 ---
 title: How to unvibe a Lovable project
+subtitle: Or any other vibe-coded project.
 description: Two companies came to depend on an internal tool built with Lovable. These are the steps we took to make it reliable, secure, and ready to grow, in the order we took them.
 date: 2026-11-24
 ---
