@@ -96,42 +96,22 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
             </div>
 
             {/*
-              Proof in the hero: the claim lives on the left, the evidence on
-              the right. The card is one link that scrolls to
-              #recent-workshop; deliberately no button, so "Book a 20-minute call"
-              stays the hero's only primary action.
+              Workshop photos beside the hero, taking turns every few seconds.
+              Only photos already cleared for the homepage go in here (see
+              workshops/3-workshops/2026-08-07-planqc-onsite/photos/README.md).
             */}
-            <a href="#recent-workshop" class="hero-callout">
-                {/*
-                  The photos take turns every few seconds. Only photos that
-                  are already cleared for the homepage go in here (see
-                  workshops/3-workshops/2026-08-07-planqc-onsite/photos/README.md).
-                */}
-                <div class="hero-callout-photos" data-hero-carousel>
-                    {heroPhotos.map((photo, i) => (
-                        <img
-                            src={photo.src}
-                            alt={photo.alt}
-                            class:list={["hero-callout-photo", { "is-active": i === 0 }]}
-                            style={photo.position ? `object-position: ${photo.position}` : undefined}
-                            loading={i === 0 ? "eager" : "lazy"}
-                            aria-hidden={i === 0 ? undefined : "true"}
-                        />
-                    ))}
-                </div>
-                <div class="hero-callout-body">
+            <div class="hero-callout hero-callout-photos" data-hero-carousel>
+                {heroPhotos.map((photo, i) => (
                     <img
-                        src="/public/logos/planqc.svg"
-                        alt="planqc"
-                        class="hero-callout-logo"
+                        src={photo.src}
+                        alt={photo.alt}
+                        class:list={["hero-callout-photo", { "is-active": i === 0 }]}
+                        style={photo.position ? `object-position: ${photo.position}` : undefined}
+                        loading={i === 0 ? "eager" : "lazy"}
+                        aria-hidden={i === 0 ? undefined : "true"}
                     />
-                    <p>
-                        Our most recent workshop: a full day on-site with
-                        planqc's engineering team.
-                    </p>
-                    <span class="hero-callout-link">See how it went →</span>
-                </div>
-            </a>
+                ))}
+            </div>
         </div>
 
         {/*
@@ -738,8 +718,8 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
         margin: 0 auto;
         align-self: center;
         display: grid;
-        grid-template-columns: 1fr 340px;
-        gap: 72px;
+        grid-template-columns: 1fr 420px;
+        gap: 64px;
         align-items: center;
     }
     .hero-copy {
@@ -747,23 +727,13 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
         min-width: 0;
     }
     .hero-callout {
-        display: block;
-        background: var(--bg-card);
         border: 1px solid var(--border-strong);
         border-radius: var(--radius);
-        overflow: hidden;
-        text-decoration: none;
-        transition:
-            border-color 0.2s var(--ease),
-            transform 0.2s var(--ease);
-    }
-    .hero-callout:hover {
-        border-color: var(--amber-dim);
-        transform: translateY(-2px);
+        background: var(--bg-card);
     }
     .hero-callout-photos {
         position: relative;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 1 / 1;
         overflow: hidden;
     }
     .hero-callout-photo {
@@ -783,32 +753,6 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
         .hero-callout-photo {
             transition: none;
         }
-    }
-    .hero-callout-body {
-        padding: 18px 20px 20px;
-    }
-    .hero-callout-logo {
-        display: block;
-        height: 28px;
-        width: auto;
-        filter: brightness(0) invert(1);
-        opacity: 0.8;
-        margin-bottom: 12px;
-    }
-    .hero-callout-body p {
-        font-size: 14px;
-        color: var(--text-secondary);
-        font-weight: 300;
-        line-height: 1.7;
-        margin-bottom: 14px;
-    }
-    .hero-callout-link {
-        font-size: 13px;
-        color: var(--amber);
-    }
-    .hero-callout:hover .hero-callout-link {
-        text-decoration: underline;
-        text-underline-offset: 3px;
     }
     .hero-prompt {
         font-size: 12px;
