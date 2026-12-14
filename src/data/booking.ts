@@ -3,4 +3,4 @@
 export const bookingUrl = "https://cal.com/dominik1001/workshop";
 
 // The one address the site offers for writing to us.
-export const contactEmail = "dominik@langmail.me";
+export const contactEmail = "dominik@unvibe.org";
