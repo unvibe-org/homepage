@@ -52,48 +52,14 @@ const workshopNote = nextEvent
             <div class="guide-cover">
                 <img
                     src="/public/vibecoders-guide-cover-760.webp"
+                    srcset="/public/vibecoders-guide-cover-760.webp 760w, /public/vibecoders-guide-cover-1400.webp 1400w"
+                    sizes="(max-width: 900px) 100vw, 560px"
                     alt="A Vibe Coder's Guide cover"
                     width="760"
                     height="608"
                 />
             </div>
         </div>
-
-        <hr class="divider" />
-
-        <h2 class="section-title">Get updates by email.</h2>
-
-        <p class="updates-desc">
-            Future workshop dates and new editions of the guide, when they
-            ship.
-        </p>
-
-        <form id="updates-form" class="updates-form" method="POST">
-            <input
-                type="email"
-                name="fields[email]"
-                class="updates-input"
-                placeholder="you@example.com"
-                required
-                autocomplete="email"
-                aria-label="Email address"
-            />
-            <button type="submit" class="btn-primary updates-btn"
-                >Subscribe →</button
-            >
-            <input type="hidden" name="ml-submit" value="1" />
-            <input type="hidden" name="anticsrf" value="true" />
-        </form>
-
-        <div
-            id="updates-feedback"
-            class="updates-feedback"
-            role="status"
-            aria-live="polite"
-        >
-        </div>
-
-        <p class="updates-trust">You can unsubscribe at any time.</p>
 
         <hr class="divider" />
 
@@ -149,75 +115,12 @@ const workshopNote = nextEvent
         document.getElementById("guide-download")?.addEventListener("click", function () {
             window.posthog?.capture("guide_downloaded");
         });
-
-        var form = document.getElementById("updates-form");
-        var feedback = document.getElementById("updates-feedback");
-        if (!form) return;
-
-        form.addEventListener("submit", function (e) {
-            e.preventDefault();
-            var email = form.querySelector('[name="fields[email]"]');
-            if (!email.value || !email.validity.valid) {
-                feedback.textContent = "Please enter a valid email address.";
-                feedback.className = "updates-feedback error";
-                return;
-            }
-
-            var btn = form.querySelector(".updates-btn");
-            var originalLabel = btn.textContent;
-            btn.textContent = "Sending…";
-            btn.disabled = true;
-            feedback.className = "updates-feedback";
-            feedback.textContent = "";
-
-            fetch(
-                "https://assets.mailerlite.com/jsonp/2239840/forms/183629273017354022/subscribe",
-                {
-                    method: "POST",
-                    body: new FormData(form),
-                },
-            )
-                .then(function (response) {
-                    // Same check as NewsletterSignup: an error status or
-                    // {"success": false} means MailerLite rejected the address.
-                    return response
-                        .json()
-                        .catch(function () {
-                            return {};
-                        })
-                        .then(function (data) {
-                            if (!response.ok || data.success === false) {
-                                throw new Error("rejected");
-                            }
-                        });
-                })
-                .then(function () {
-                    form.style.display = "none";
-                    feedback.textContent =
-                        "Almost done: check your inbox and click the link in our email to confirm.";
-                    feedback.className = "updates-feedback success";
-                    window.posthog?.capture("newsletter_subscription_completed", {
-                        placement: "guide",
-                    });
-                })
-                .catch(function () {
-                    feedback.textContent =
-                        "Something went wrong. Try again or email us.";
-                    feedback.className = "updates-feedback error";
-                    btn.textContent = originalLabel;
-                    btn.disabled = false;
-                });
-        });
-
-        fetch(
-            "https://assets.mailerlite.com/jsonp/2239840/forms/183629273017354022/takel",
-        );
     })();
 </script>
 
 <style>
     main {
-        max-width: 860px;
+        max-width: 1120px;
         padding: 112px 48px 80px;
     }
 
@@ -245,9 +148,10 @@ const workshopNote = nextEvent
 
     .guide-hero {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 380px;
-        gap: 32px;
-        align-items: start;
+        /* The cover sits beside the whole text block, as large as the copy. */
+        grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+        gap: 56px;
+        align-items: center;
         margin-bottom: 0;
     }
 
@@ -314,73 +218,8 @@ const workshopNote = nextEvent
         color: #fff;
     }
 
-    .updates-desc {
-        font-size: 16px;
-        color: var(--text-secondary);
-        font-weight: 300;
-        line-height: 1.7;
-        margin-bottom: 24px;
-    }
-
-    .updates-form {
-        display: flex;
-        gap: 12px;
-        max-width: 480px;
-        margin-bottom: 16px;
-    }
-
-    .updates-input {
-        flex: 1;
-        min-width: 0;
-        background: transparent;
-        border: 1px solid var(--border-strong);
-        border-radius: 4px;
-        padding: 12px 16px;
-        color: var(--text-primary);
-        font-family: var(--font);
-        font-size: 14px;
-        transition: border-color 0.2s var(--ease);
-    }
-    .updates-input::placeholder {
-        color: var(--text-tertiary);
-    }
-    .updates-input:focus {
-        outline: none;
-        border-color: var(--amber-dim);
-    }
-
-    .updates-btn {
-        white-space: nowrap;
-    }
-    .updates-btn:disabled {
-        cursor: default;
-        opacity: 0.7;
-    }
-
-    .updates-feedback {
-        display: none;
-        font-size: 13px;
-        line-height: 1.7;
-        margin-bottom: 16px;
-    }
-    .updates-feedback.success {
-        display: block;
-        color: var(--text-secondary);
-    }
-    .updates-feedback.error {
-        display: block;
-        color: var(--amber);
-    }
-
-    .updates-trust {
-        font-size: 12px;
-        color: rgba(232, 228, 223, 0.45);
-        letter-spacing: 0.3px;
-    }
-
     .guide-cover {
-        width: 380px;
-        flex-shrink: 0;
+        width: 100%;
         border-radius: 3px;
         overflow: hidden;
         border: 1px solid var(--border-strong);
@@ -460,25 +299,14 @@ const workshopNote = nextEvent
         }
         .guide-cover {
             order: 2;
-            width: 320px;
-            max-width: 100%;
-        }
-        .updates-form {
-            flex-direction: column;
-        }
-        .updates-btn {
             width: 100%;
-            justify-content: center;
+            max-width: 560px;
         }
     }
 
     @media (max-width: 480px) {
         main {
             padding: 76px 16px 48px;
-        }
-        .guide-cover {
-            width: 280px;
-            max-width: 100%;
         }
     }
 </style>
