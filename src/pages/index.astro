@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getNextEvent, getPastEvents } from "../data/eventHelpers";
-import { bookingUrl } from "../data/booking";
+import { bookingUrl, contactEmail } from "../data/booking";
 import { managerEmailDe, managerEmailEn, onePagerPath } from "../data/managerEmail";
 
 const nextEvent = getNextEvent();
@@ -25,7 +25,7 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
     twitterImage="https://unvibe.org/public/twitter-card.png?v=2"
     includeManifest={true}
     ctaUrl={bookingUrl}
-    ctaLabel="Book a workshop →"
+    ctaLabel="Book a call →"
     footerLine={undefined}
 >
     <section id="hero">
@@ -52,10 +52,10 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
             </p>
 
             <div class="hero-actions">
-                <a href={bookingUrl} class="btn-primary" data-booking-placement="hero">Book a workshop →</a>
+                <a href={bookingUrl} class="btn-primary" data-booking-placement="hero">Book a 20-minute call →</a>
                 <a href="#courses" class="btn-ghost">See an example workshop →</a>
             </div>
-            <p class="hero-cta-note">A 20-minute call to scope the day for your team.</p>
+            <p class="hero-cta-note">We plan the day with you and send a quote.</p>
 
             {hasUpcoming && (
                 <div class="hero-meta">
@@ -78,7 +78,7 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
             {/*
               Proof in the hero: the claim lives on the left, the evidence on
               the right. The card is one link that scrolls to
-              #recent-workshop; deliberately no button, so "Book a workshop"
+              #recent-workshop; deliberately no button, so "Book a 20-minute call"
               stays the hero's only primary action.
             */}
             <a href="#recent-workshop" class="hero-callout">
@@ -390,7 +390,7 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
                 </div>
 
                 <div class="course-actions">
-                    <a href={bookingUrl} class="btn-primary" data-booking-placement="workshop_example">Book a workshop →</a>
+                    <a href={bookingUrl} class="btn-primary" data-booking-placement="workshop_example">Book a 20-minute call →</a>
                     <a href="/guide/" class="btn-ghost">Download the free guide →</a>
                 </div>
             </div>
@@ -469,7 +469,7 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
                 </div>
                 <div class="fact">
                     <span class="key">Pricing</span>
-                    <span class="val">Per workshop · get a quote</span>
+                    <span class="val">From €4,000 per day for up to ten engineers</span>
                 </div>
             </div>
 
@@ -536,8 +536,9 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
                             >Book a 20-minute call</a
                         > and we'll scope the day with you and send a quote. If
                         you prefer to write, email <a
-                            href="mailto:dominik.grusemann@gmail.com"
-                            >dominik.grusemann@gmail.com</a
+                            href={`mailto:${contactEmail}`}
+                            data-contact-placement="faq"
+                            >{contactEmail}</a
                         > with your team size and rough dates.
                     </p>
                 </details>
@@ -577,9 +578,15 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
             <div
                 style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;"
             >
-                <a href={bookingUrl} class="btn-primary" data-booking-placement="final_cta">Book a workshop →</a>
+                <a href={bookingUrl} class="btn-primary" data-booking-placement="final_cta">Book a 20-minute call →</a>
                 <a href="#courses" class="btn-ghost">See an example workshop →</a>
             </div>
+            <p class="final-cta-mail">
+                Or write to <a
+                    href={`mailto:${contactEmail}`}
+                    data-contact-placement="final_cta">{contactEmail}</a
+                >
+            </p>
         </div>
     </section>
 </BaseLayout>
@@ -590,6 +597,14 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
             link.addEventListener("click", function () {
                 window.posthog?.capture("workshop_booking_initiated", {
                     placement: link.dataset.bookingPlacement,
+                });
+            });
+        });
+
+        document.querySelectorAll("[data-contact-placement]").forEach(function (link) {
+            link.addEventListener("click", function () {
+                window.posthog?.capture("contact_initiated", {
+                    placement: link.dataset.contactPlacement,
                 });
             });
         });
@@ -1392,6 +1407,14 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
     }
     .cta-terminal .path {
         color: var(--green);
+    }
+    .final-cta-mail {
+        margin-top: 20px;
+        font-size: 13px;
+        color: var(--text-secondary);
+    }
+    .final-cta-mail a {
+        color: var(--text-primary);
     }
     .cta-title {
         font-size: clamp(28px, 4vw, 48px);

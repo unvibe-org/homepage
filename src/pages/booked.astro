@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { contactEmail } from "../data/booking";
+import { onePagerPath } from "../data/managerEmail";
+
+// Cal.com sends the visitor here after they book the call (the event type's
+// success redirect). The PostHog event below is how the site counts finished
+// bookings. Cal.com must not forward booking parameters to this page: they
+// include the visitor's name and email, and PostHog records the page URL.
+---
+
+<BaseLayout
+    title="Call booked · unvibe"
+    description="Your call with unvibe is booked."
+    noindex={true}
+    showCta={false}
+>
+    <main>
+        <div class="hero-prompt">
+            <span class="path">~/workshop</span>
+            <span class="cmd">$ book --workshop</span>
+        </div>
+
+        <h1 class="booked-headline">your call is booked<span class="dot">.</span></h1>
+
+        <p class="booked-desc">
+            Cal.com sends you a calendar invite by email, with the link to the
+            video call. You can add a colleague as a guest from that email.
+        </p>
+        <p class="booked-desc">
+            If others decide with you, our <a href={onePagerPath} target="_blank" rel="noopener"
+                >one-pager</a
+            > has the price and answers to the usual questions. For anything
+            before the call, write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+        </p>
+
+        <a href="/" class="btn-ghost">Back to the homepage →</a>
+    </main>
+</BaseLayout>
+
+<script is:inline>
+    window.posthog?.capture("workshop_call_booked");
+</script>
+
+<style>
+    main {
+        max-width: 860px;
+        padding: 112px 48px 80px;
+        margin: 0 auto;
+    }
+    .hero-prompt {
+        font-size: 12px;
+        color: var(--text-tertiary);
+        margin-bottom: 28px;
+        letter-spacing: 0.3px;
+    }
+    .hero-prompt .path {
+        color: var(--green);
+    }
+    .hero-prompt .cmd {
+        color: var(--text-secondary);
+    }
+    .booked-headline {
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -1.5px;
+        color: var(--text-primary);
+        margin-bottom: 28px;
+    }
+    .booked-headline .dot {
+        color: var(--amber);
+    }
+    .booked-desc {
+        font-size: 15px;
+        line-height: 1.7;
+        color: var(--text-secondary);
+        margin-bottom: 18px;
+        max-width: 640px;
+    }
+    .booked-desc a {
+        color: var(--text-primary);
+    }
+    .btn-ghost {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 20px;
+        border: 1px solid var(--border-strong);
+        color: var(--text-primary);
+        text-decoration: none;
+        font-size: 13px;
+    }
+    @media (max-width: 640px) {
+        main {
+            padding: 96px 24px 64px;
+        }
+    }
+</style>
