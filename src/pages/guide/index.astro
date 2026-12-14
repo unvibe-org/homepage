@@ -177,9 +177,24 @@ const workshopNote = nextEvent
                     body: new FormData(form),
                 },
             )
+                .then(function (response) {
+                    // Same check as NewsletterSignup: an error status or
+                    // {"success": false} means MailerLite rejected the address.
+                    return response
+                        .json()
+                        .catch(function () {
+                            return {};
+                        })
+                        .then(function (data) {
+                            if (!response.ok || data.success === false) {
+                                throw new Error("rejected");
+                            }
+                        });
+                })
                 .then(function () {
                     form.style.display = "none";
-                    feedback.textContent = "Subscribed. We'll be in touch.";
+                    feedback.textContent =
+                        "Almost done: check your inbox and click the link in our email to confirm.";
                     feedback.className = "updates-feedback success";
                     window.posthog?.capture("newsletter_subscription_completed", {
                         placement: "guide",
