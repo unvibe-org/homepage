@@ -52,6 +52,8 @@ const workshopNote = nextEvent
             <div class="guide-cover">
                 <img
                     src="/public/vibecoders-guide-cover-760.webp"
+                    srcset="/public/vibecoders-guide-cover-760.webp 760w, /public/vibecoders-guide-cover-1400.webp 1400w"
+                    sizes="(max-width: 900px) 100vw, 560px"
                     alt="A Vibe Coder's Guide cover"
                     width="760"
                     height="608"
@@ -118,7 +120,7 @@ const workshopNote = nextEvent
 
 <style>
     main {
-        max-width: 860px;
+        max-width: 1120px;
         padding: 112px 48px 80px;
     }
 
@@ -146,9 +148,10 @@ const workshopNote = nextEvent
 
     .guide-hero {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 380px;
-        gap: 32px;
-        align-items: start;
+        /* The cover sits beside the whole text block, as large as the copy. */
+        grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+        gap: 56px;
+        align-items: center;
         margin-bottom: 0;
     }
 
@@ -216,8 +219,7 @@ const workshopNote = nextEvent
     }
 
     .guide-cover {
-        width: 380px;
-        flex-shrink: 0;
+        width: 100%;
         border-radius: 3px;
         overflow: hidden;
         border: 1px solid var(--border-strong);
@@ -297,18 +299,14 @@ const workshopNote = nextEvent
         }
         .guide-cover {
             order: 2;
-            width: 320px;
-            max-width: 100%;
+            width: 100%;
+            max-width: 560px;
         }
     }
 
     @media (max-width: 480px) {
         main {
             padding: 76px 16px 48px;
-        }
-        .guide-cover {
-            width: 280px;
-            max-width: 100%;
         }
     }
 </style>
