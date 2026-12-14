@@ -5,7 +5,7 @@ import { getNextEvent } from "../../data/eventHelpers";
 const nextEvent = getNextEvent();
 const workshopNote = nextEvent
     ? `Working through this hands-on · ${nextEvent.dateDisplay}, ${nextEvent.venue}`
-    : "Working through this hands-on · next date TBA";
+    : "We teach these practices hands-on, in a one-day workshop for your team.";
 ---
 
 <BaseLayout
@@ -51,10 +51,10 @@ const workshopNote = nextEvent
 
             <div class="guide-cover">
                 <img
-                    src="/public/vibecoders-guide-cover.png"
+                    src="/public/vibecoders-guide-cover-760.webp"
                     alt="A Vibe Coder's Guide cover"
-                    width="360"
-                    height="511"
+                    width="760"
+                    height="608"
                 />
             </div>
         </div>
@@ -78,7 +78,7 @@ const workshopNote = nextEvent
                 autocomplete="email"
                 aria-label="Email address"
             />
-            <button type="submit" class="btn-ghost updates-btn"
+            <button type="submit" class="btn-primary updates-btn"
                 >Subscribe →</button
             >
             <input type="hidden" name="ml-submit" value="1" />
@@ -93,7 +93,7 @@ const workshopNote = nextEvent
         >
         </div>
 
-        <p class="updates-trust">No marketing tax. Unsubscribe anytime.</p>
+        <p class="updates-trust">You can unsubscribe at any time.</p>
 
         <hr class="divider" />
 
@@ -177,9 +177,24 @@ const workshopNote = nextEvent
                     body: new FormData(form),
                 },
             )
+                .then(function (response) {
+                    // Same check as NewsletterSignup: an error status or
+                    // {"success": false} means MailerLite rejected the address.
+                    return response
+                        .json()
+                        .catch(function () {
+                            return {};
+                        })
+                        .then(function (data) {
+                            if (!response.ok || data.success === false) {
+                                throw new Error("rejected");
+                            }
+                        });
+                })
                 .then(function () {
                     form.style.display = "none";
-                    feedback.textContent = "Subscribed. We'll be in touch.";
+                    feedback.textContent =
+                        "Almost done: check your inbox and click the link in our email to confirm.";
                     feedback.className = "updates-feedback success";
                     window.posthog?.capture("newsletter_subscription_completed", {
                         placement: "guide",
@@ -299,30 +314,6 @@ const workshopNote = nextEvent
         color: #fff;
     }
 
-    .btn-ghost {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 12px 28px;
-        background: transparent;
-        border: 1px solid var(--border-strong);
-        border-radius: 4px;
-        cursor: pointer;
-        font-family: var(--font);
-        font-size: 13px;
-        font-weight: 400;
-        letter-spacing: 0.5px;
-        color: var(--text-secondary);
-        text-decoration: none;
-        transition:
-            border-color 0.2s var(--ease),
-            color 0.2s var(--ease);
-    }
-    .btn-ghost:hover {
-        border-color: var(--amber-dim);
-        color: var(--amber);
-    }
-
     .updates-desc {
         font-size: 16px;
         color: var(--text-secondary);
@@ -360,6 +351,10 @@ const workshopNote = nextEvent
 
     .updates-btn {
         white-space: nowrap;
+    }
+    .updates-btn:disabled {
+        cursor: default;
+        opacity: 0.7;
     }
 
     .updates-feedback {
@@ -419,11 +414,18 @@ const workshopNote = nextEvent
         margin-bottom: 28px;
     }
 
+    /* A long title wraps under itself, not under its number. */
+    .chapter-list > div {
+        display: flex;
+        line-height: 1.5;
+        padding: 6px 0;
+    }
+
     .chapter-num {
         opacity: 0.4;
-        display: inline-block;
-        width: 32px;
+        flex: 0 0 32px;
         font-size: 13px;
+        line-height: 1.75;
     }
 
     .workshop-link-row {

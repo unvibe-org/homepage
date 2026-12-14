@@ -1,4 +1,6 @@
 ---
+import { contactEmail } from "../data/booking";
+
 interface Props {
     eventLine?: string;
 }
@@ -23,7 +25,7 @@ const { eventLine } = Astro.props;
             </a>
         </div>
         <div class="footer-legal">
-            <a href="mailto:dominik.grusemann@gmail.com">Contact</a>
+            <a href={`mailto:${contactEmail}`}>Contact</a>
             <a href="/privacy/">Privacy</a>
             <a href="/imprint/">Imprint</a>
             <a href="/llms.txt">llms.txt</a>

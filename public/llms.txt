@@ -1,43 +1,37 @@
 # unvibe.org
 
-> Avoiding the vibe coding hangover. A hands-on workshop teaching developers how to use AI coding tools (Claude Code, Cursor) to write clean, maintainable, production-ready code -- not just ship fast.
+> AI coding workshops for engineering teams, based in Munich. One hands-on day at the client's office, where engineers learn to work with coding agents (mainly Claude Code) and ship code that holds up in production.
 
-unvibe.org hosts a one-afternoon, in-person workshop in Munich for developers who already use AI coding tools and want to use them better. The workshop is taught by Dominik Grusemann and runs on June 26, 2026, 12:00-6:00 PM CEST at WERK1, Munich. Tickets start at EUR 195.
+## The workshop
 
-## Event details
+- Format: private workshop for one company's team
+- Length: one full day
+- Size: up to 20 engineers
+- Where: on site at the client's office
+- Price: from EUR 4,000 per day for up to ten engineers
+- Project: we bring a greenfield project, so no client code goes into an agent
+- Tools: Claude Code; every participant needs their own subscription
 
-- Date: June 26, 2026 (Friday)
-- Time: 12:00 - 6:00 PM CEST
-- Location: WERK1, Munich, Germany
-- Price: from EUR 195 (Early Bird EUR 195, Regular EUR 350, Team of 3+ EUR 295 per person)
-- Registration: https://luma.com/fc92s7r4
+## What the team learns
 
-## Who it's for
+- Context engineering: AGENTS.md files and skills the agent follows
+- Driving agents to consistent, high-quality output
+- Splitting work to fit the agent's context window
+- Test loops and review workflows that keep up with AI-speed pull requests
+- Git branches and worktrees for agent-driven workflows
+- Knowing what to delegate and what to do yourself
 
-- Developers who write code daily (professionally or on side projects)
-- People who have used Claude Code, Cursor, or similar AI coding tools
-- Solopreneurs, freelancers, and early-stage founders who ship code
-- Not for: complete beginners, no-code users, or people looking for theory only
+## Booking
 
-## Format
-
-- 12:00 PM -- Introduction (60 min): AGENTS.md best practices, compound engineering, context window fundamentals
-- 1:00 PM -- Project time (4 hrs): hands-on guided work with instructor support. Projects are provided; attendees do not bring their own
-- 5:00 PM -- Networking and beers
-
-## Curriculum
-
-1. Structuring for the agent -- what goes in AGENTS.md, skills, static analysis tools, agent reviews (e.g. CodeRabbit)
-2. Compound engineering -- calibrating control, driving the model for high-quality output, breaking work into chunks, knowing what to delegate vs. own
-3. Keeping the code yours -- clean code with AI, test loops, git branches and worktrees for AI-assisted workflows, code quality metrics
+- Book a 20-minute call to plan the day and get a quote: https://cal.com/dominik1001/workshop
+- One-pager for an engineering manager: https://unvibe.org/public/agentic-engineering-workshop.pdf
+- Email: dominik@langmail.me
 
 ## Pages
 
-- [Homepage](/index.html): Full workshop overview, curriculum, instructors, registration
-- [Guide](/guide/): A Vibe Coder's Guide -- 33-page PDF on agentic engineering practices, free to read
-- [Privacy policy](/privacy.html)
-- [Imprint](/imprint.html)
-
-## Contact
-
-- Email: dominik.grusemann@gmail.com
+- [Homepage](https://unvibe.org/): the workshop, a recent example, instructors, FAQ
+- [Guide](https://unvibe.org/guide/): a free PDF guide to agentic engineering
+- [Blog](https://unvibe.org/blog/)
+- [Newsletter](https://unvibe.org/newsletter/)
+- [Privacy policy](https://unvibe.org/privacy/)
+- [Imprint](https://unvibe.org/imprint/)

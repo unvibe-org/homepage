@@ -69,8 +69,26 @@ const { placement } = Astro.props;
                     body: new FormData(form),
                 },
             )
+                .then(function (response) {
+                    // MailerLite answers {"success": false} with an error
+                    // status when it rejects the address. A body it cannot
+                    // read counts as success when the status is OK.
+                    return response
+                        .json()
+                        .catch(function () {
+                            return {};
+                        })
+                        .then(function (data) {
+                            if (!response.ok || data.success === false) {
+                                throw new Error("rejected");
+                            }
+                        });
+                })
                 .then(function () {
-                    feedback.textContent = "✓ subscribed, you're on the list";
+                    // The list uses double opt-in: the address counts only
+                    // after the confirmation link in MailerLite's email.
+                    feedback.textContent =
+                        "✓ almost done: check your inbox and click the link in our email to confirm";
                     feedback.className = "signup-feedback success";
                     window.posthog?.capture("newsletter_subscription_completed", {
                         placement: placement,
@@ -138,27 +156,32 @@ const { placement } = Astro.props;
     .signup-input::placeholder {
         color: var(--text-muted);
     }
+    /* The page's main action, styled like "Book a call" in the header. */
     .signup-btn {
         flex-shrink: 0;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 8px 16px;
-        background: transparent;
-        border: 1px solid var(--border-strong);
+        padding: 8px 18px;
+        background: var(--amber);
+        border: none;
         border-radius: 4px;
         cursor: pointer;
         font-family: var(--font);
         font-size: 11px;
+        font-weight: 600;
         letter-spacing: 0.5px;
-        color: var(--text-secondary);
-        transition:
-            border-color 0.2s var(--ease),
-            color 0.2s var(--ease);
+        text-transform: uppercase;
+        color: #fff;
+        transition: background 0.2s var(--ease);
     }
-    .signup-btn:hover {
-        border-color: var(--amber-dim);
-        color: var(--amber);
+    .signup-btn:hover,
+    .signup-btn:focus-visible {
+        background: var(--amber-light);
+    }
+    .signup-btn:disabled {
+        cursor: default;
+        opacity: 0.7;
     }
     .signup-feedback {
         margin-top: 12px;
