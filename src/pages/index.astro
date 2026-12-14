@@ -9,6 +9,26 @@ const pastEvents = getPastEvents();
 const hasUpcoming = nextEvent !== null;
 
 const metaDesc = `We bring hands-on AI coding workshops to your engineering team, on-site at your office. One day takes your engineers from vibe coding to production-ready code with AI agents.`;
+// Photos that take turns in the hero card, first one shown on load.
+const heroPhotos = [
+    {
+        src: "/public/photos/luca-presenting.jpg",
+        alt: "Luca Dombetzki presents at the planqc workshop, beside a slide reading 'Did it move?'",
+    },
+    {
+        src: "/public/photos/planqc-room-laughing.jpg",
+        alt: "Participants around a table at the planqc workshop, laughing as one of them raises a hand to answer",
+        position: "50% 25%",
+    },
+    {
+        src: "/public/photos/planqc-onsite.jpg",
+        alt: "Dominik Grusemann points at a slide reading 'You've been running subagents since 09:30' at the planqc workshop",
+    },
+    {
+        src: "/public/photos/planqc-participants.jpg",
+        alt: "Two participants work at their laptops during the planqc workshop, one of them typing into an editor full of code",
+    },
+];
 const metaDescShort = `AI coding workshops for engineering teams. On-site at your office.`;
 
 ---
@@ -82,11 +102,23 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
               stays the hero's only primary action.
             */}
             <a href="#recent-workshop" class="hero-callout">
-                <img
-                    src="/public/photos/luca-presenting.jpg"
-                    alt="Luca Dombetzki presents at the planqc workshop, beside a slide reading 'Did it move?'"
-                    class="hero-callout-photo"
-                />
+                {/*
+                  The photos take turns every few seconds. Only photos that
+                  are already cleared for the homepage go in here (see
+                  workshops/3-workshops/2026-08-07-planqc-onsite/photos/README.md).
+                */}
+                <div class="hero-callout-photos" data-hero-carousel>
+                    {heroPhotos.map((photo, i) => (
+                        <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            class:list={["hero-callout-photo", { "is-active": i === 0 }]}
+                            style={photo.position ? `object-position: ${photo.position}` : undefined}
+                            loading={i === 0 ? "eager" : "lazy"}
+                            aria-hidden={i === 0 ? undefined : "true"}
+                        />
+                    ))}
+                </div>
                 <div class="hero-callout-body">
                     <img
                         src="/public/logos/planqc.svg"
@@ -108,9 +140,11 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
           clients/sponsors — hence "Engineers from", not "Trusted by".
           Companies validated in
           workshops/research/signals/2026-05-13-luma-registrations.md.
+          The 12 are the eleven companies of the 2026-05-13 WERK1 cohort
+          plus planqc. Update the count after each workshop with new companies.
         */}
         <div class="hero-logos">
-            <p class="logo-strip-label">Helping engineers from teams at</p>
+            <p class="logo-strip-label">Engineers from 12 companies have trained with us, including</p>
             <div class="logo-strip-grid">
                 <img src="/public/logos/infineon.svg" alt="Infineon" class="logo-wide" />
                 <img src="/public/logos/planqc.svg" alt="planqc" class="logo-lockup" />
@@ -593,6 +627,23 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
 
 <script is:inline>
     (function () {
+        // Hero card photos: show the next one every five seconds. Visitors
+        // who ask for reduced motion keep the first photo.
+        var carousel = document.querySelector("[data-hero-carousel]");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (carousel && !reduce) {
+            var photos = carousel.querySelectorAll("img");
+            var current = 0;
+            setInterval(function () {
+                if (document.hidden) return;
+                photos[current].classList.remove("is-active");
+                photos[current].setAttribute("aria-hidden", "true");
+                current = (current + 1) % photos.length;
+                photos[current].classList.add("is-active");
+                photos[current].removeAttribute("aria-hidden");
+            }, 5000);
+        }
+
         document.querySelectorAll("[data-booking-placement]").forEach(function (link) {
             link.addEventListener("click", function () {
                 window.posthog?.capture("workshop_booking_initiated", {
@@ -710,11 +761,28 @@ const metaDescShort = `AI coding workshops for engineering teams. On-site at you
         border-color: var(--amber-dim);
         transform: translateY(-2px);
     }
+    .hero-callout-photos {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+    }
     .hero-callout-photo {
+        position: absolute;
+        inset: 0;
         display: block;
         width: 100%;
-        aspect-ratio: 16 / 10;
+        height: 100%;
         object-fit: cover;
+        opacity: 0;
+        transition: opacity 1s var(--ease);
+    }
+    .hero-callout-photo.is-active {
+        opacity: 1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .hero-callout-photo {
+            transition: none;
+        }
     }
     .hero-callout-body {
         padding: 18px 20px 20px;
