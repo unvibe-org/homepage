@@ -28,10 +28,10 @@ import { onePagerPath } from "../data/managerEmail";
             video call. You can add a colleague as a guest from that email.
         </p>
         <p class="booked-desc">
-            If others decide with you, our <a href={onePagerPath} target="_blank" rel="noopener"
+            If others decide with you, our <a href={onePagerPath} target="_blank" rel="noopener" data-one-pager-download
                 >one-pager</a
             > has the price and answers to the usual questions. For anything
-            before the call, write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+            before the call, write to <a href={`mailto:${contactEmail}`} data-contact-link>{contactEmail}</a>.
         </p>
 
         <a href="/" class="btn-ghost">Back to the homepage →</a>
@@ -40,6 +40,13 @@ import { onePagerPath } from "../data/managerEmail";
 
 <script is:inline>
     window.posthog?.capture("workshop_call_booked");
+
+    document.querySelector("[data-one-pager-download]")?.addEventListener("click", function () {
+        window.posthog?.capture("one_pager_downloaded", { placement: "booked" });
+    });
+    document.querySelector("[data-contact-link]")?.addEventListener("click", function () {
+        window.posthog?.capture("contact_initiated", { placement: "booked" });
+    });
 </script>
 
 <style>
@@ -79,6 +86,8 @@ import { onePagerPath } from "../data/managerEmail";
     }
     .booked-desc a {
         color: var(--text-primary);
+        text-decoration: underline;
+        text-underline-offset: 3px;
     }
     .btn-ghost {
         display: inline-block;
